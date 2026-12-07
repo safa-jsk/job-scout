@@ -1,0 +1,69 @@
+# Job Scouts
+
+Two daily scrapers that look for jobs on employers' own websites:
+
+| tool | finds | status |
+|---|---|---|
+| `lecturer_scout/` | **Lecturer / Contractual Lecturer** posts in **CSE, CS, CE, SWE, IT** and related departments at Bangladeshi private universities. Each posting has its minimum requirements and a **⚠ warning when a Master's degree is required**. | working |
+| `corporate_scout/` | Entry-level (0–2 yrs) CSE-graduate jobs at Dhaka companies (software, telecom, companies with IT departments), with a tentative salary | being built (spec: `docs/corporate-scout-spec.md`) |
+
+## Layout
+```
+lecturer_scout/      university scout: scout.py, universities.csv
+corporate_scout/     company scout (coming)
+docs/                specs and the company seed list
+tessdata/            OCR language data (English + Bangla), shared
+output/lecturer/     report.html, jobs.csv, new_jobs.csv, site_status.csv, seen.json, history/
+output/corporate/    the same for the corporate scout (coming)
+```
+
+## Quick start
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m lecturer_scout --open
+```
+Run commands from the repo root. Open `output/lecturer/report.html`. **NEW** marks postings
+first seen on this run. Use the checkboxes to hide expired posts or posts that need a Master's.
+
+Optional extras for JavaScript-built pages and scanned/image circulars:
+```bash
+pip install -r requirements-extras.txt
+python -m playwright install chromium     # for --render
+# --ocr also needs Tesseract: https://github.com/UB-Mannheim/tesseract/wiki
+```
+
+## Run it daily
+- **Windows:** double-click `schedule_windows.bat` once. It registers the `JobScout` task
+  for 9:00 every day. Remove it with `schtasks /Delete /TN JobScout /F`.
+- **Linux:** `chmod +x run_daily.sh` and add to `crontab -e`:
+  `0 9 * * * /full/path/to/repo/run_daily.sh`
+
+Logs go to `output/lecturer/last_run.log`.
+
+## With Claude Code (VS Code or Claude Desktop)
+Open this folder and ask, e.g.:
+- "Run the lecturer scout and summarise the new postings."
+- "Fix the unreachable universities in site_status.csv."
+- "Add <University> to the list."
+
+`CLAUDE.md` (and `lecturer_scout/CLAUDE.md`) tell Claude how to run, maintain and report on it.
+
+## Lecturer scout options
+| flag | what it does |
+|---|---|
+| `--only "BRAC,NSU"` | crawl only universities whose name contains these words |
+| `--open` | open the report when done |
+| `--render` | render JavaScript-heavy pages (needs Playwright) |
+| `--ocr` | read image/scanned circulars (needs Tesseract) |
+| `--have-masters` | turn off the Master's warning (once you have one) |
+| `-v` | verbose log |
+
+## Limits
+- Circulars posted only on Facebook or as images are missed unless you use `--ocr`.
+  Some universities only post on bdjobs.com, whose robots.txt disallows crawlers.
+- Requirement extraction uses keyword rules. "not stated on page" means read the
+  circular yourself.
+- Homepages in `lecturer_scout/universities.csv` came from a best-effort list. Check
+  `output/lecturer/site_status.csv` now and then and fix any unreachable ones.

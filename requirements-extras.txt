@@ -1,0 +1,7 @@
+# Optional extras for --render (JS-built career pages) and --ocr (image/scanned circulars).
+# After installing: python -m playwright install chromium
+# --ocr also needs Tesseract OCR installed (https://github.com/UB-Mannheim/tesseract/wiki).
+playwright>=1.40
+pytesseract>=0.3.10
+pillow>=10.0
+pypdfium2>=4.0
