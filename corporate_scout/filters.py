@@ -218,17 +218,18 @@ def _num(s: str) -> float:
     return float(WORDNUM[s]) if s in WORDNUM else float(s)
 
 
-def experience_mentions(text: str) -> list[tuple[float, float | None, str]]:
-    """Required-experience ranges, one per sentence: [(min, max, sentence)]. A sentence with
+def experience_mentions(text: str) -> list[tuple[float, float | None, str, bool]]:
+    """Required-experience ranges, one per sentence: [(min, max, sentence, is_field)]. A sentence with
     alternatives ('2 years as BA, or 2-4 years as lead') gives its lowest minimum. Mentions that are
-    only 'preferred', ages and company history ('over the past five years') are skipped."""
+    only 'preferred', ages and company history ('over the past five years') are skipped.
+    is_field: a short 'Experience: 1-3 Years' field (the posting's own summary of the requirement)."""
     out = []
     lines = text.splitlines()
     for li, line in enumerate(lines):
         for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z(•\-])", line):
             if PREFERRED_RE.search(sent) and not re.search(r"freshers?|fresh\s+graduates?", sent, re.I):
                 continue
-            mins, maxs = [], []
+            mins, maxs, field = [], [], False
             for m in EXP_MENTION_RE.finditer(sent):
                 before, after = sent[max(0, m.start() - 40): m.start()], sent[m.end(): m.end() + 70]
                 if NOT_EXP_BEFORE_RE.search(before) or NOT_EXP_AFTER_RE.search(after):
@@ -249,8 +250,9 @@ def experience_mentions(text: str) -> list[tuple[float, float | None, str]]:
                     continue
                 mins.append(a)
                 maxs.append(b if b is not None else a)
+                field = field or short_line
             if mins:
-                out.append((min(mins), max(maxs), norm_space(sent)[:160]))
+                out.append((min(mins), max(maxs), norm_space(sent)[:160], field))
     return out
 
 
@@ -264,8 +266,12 @@ def check_experience(p: Posting, cfg: Config, text: str, v: Verdict) -> bool:
     fresher = bool(FRESHER_RE.search(text)) or bool(ENTRY_TITLE_RE.search(title))
     senior = bool(SENIOR_TITLE_RE.search(title)) and not ENTRY_TITLE_RE.search(title)
     if mentions:
-        lo = max(m[0] for m in mentions)                 # the strictest requirement counts
-        hi = max(m[1] for m in mentions)
+        # The posting's own 'Experience: 1-3 Years' field wins over body sentences (Jabir's label on
+        # BRAC IT's DevOps post); without one, the strictest requirement counts.
+        fields = [m for m in mentions if m[3]]
+        use = fields or mentions
+        lo = max(m[0] for m in use)
+        hi = max(m[1] for m in use)
         v.exp_min, v.exp_max = lo, hi
         v.experience = f"{_fmt(lo)}+ yrs" if hi == lo else f"{_fmt(lo)}-{_fmt(hi)} yrs"
         if FRESHER_RE.search(text):

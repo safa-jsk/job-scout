@@ -5,7 +5,7 @@ This repo holds two scrapers that look for jobs for Jabir on the employers' own 
 | tool | what it finds | status |
 |---|---|---|
 | `lecturer_scout/` | Lecturer / Contractual Lecturer posts in CSE, CS, SWE and IT departments at Bangladeshi private universities | working. Don't break it |
-| `corporate_scout/` | Entry-level (0–2 yrs) CSE-graduate jobs at Dhaka companies: software, telecom, and companies with IT departments | to be built. Spec: `docs/corporate-scout-spec.md` |
+| `corporate_scout/` | Entry-level (0–2 yrs) CSE-graduate jobs at Dhaka companies: software, telecom, and companies with IT departments | being built (Phases 0–5 done). Spec: `docs/corporate-scout-spec.md` |
 
 ## The user (use for filtering and for flags in the report)
 - BSc in CSE, BRAC University, graduated 2026, CGPA 3.97/4.00. **No Master's degree.**
@@ -37,6 +37,7 @@ pip install -r requirements.txt
 python -m lecturer_scout --open
 python -m corporate_scout --open
 python -m corporate_scout --only "Brain Station,Grameenphone" -v   # quick test
+python -m common.index                               # output/index.html linking both reports
 pytest -q
 ```
 

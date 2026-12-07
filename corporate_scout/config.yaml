@@ -72,3 +72,9 @@ fit:
   # Postings mentioning these move up the list (Jabir's research background).
   terms: [computer vision, cuda, gpu, pytorch, deep learning, nlp, natural language, machine learning,
           research, opencv, tensorflow, llm, 3d, image processing, ai]
+
+salary:
+  # Lookup order: the posting → betonkemon (if enabled) → salary/salary_reference.csv → none.
+  betonkemon:
+    enabled: false
+    reason: "its terms (betonkemon.com/en/legal §5) forbid scraping without written permission - see salary/BETONKEMON_NOTES.md. Add figures you look up yourself to salary/salary_reference.csv."

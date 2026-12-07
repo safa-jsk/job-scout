@@ -53,11 +53,30 @@ class Filter:
     checked: bool = False
 
 
+@dataclass
+class Select:
+    """A drop-down: show only rows whose data-<attr> equals the chosen value ('' = all)."""
+    id: str
+    label: str
+    attr: str
+    options: Sequence[str]
+
+
+SELECT_JS = """
+const S=__SELECTS__.map(x=>Object.assign(x,{el:document.getElementById(x.id)}));
+function g(){f();document.querySelectorAll('#jobs tbody tr').forEach(r=>{for(const x of S){
+ const v=x.el.value;if(v&&r.dataset[x.attr]!==v)r.style.display='none';}});}
+[q,...F.map(x=>x.el),...S.map(x=>x.el)].forEach(x=>x.addEventListener('input',g));g();
+""".strip()
+
+
 def render_report(path: Path, *, page_title: str, heading: str, subtitle: str,
                   kpis: Sequence[tuple[object, str]], search_placeholder: str,
                   filters: Sequence[Filter], columns: Sequence[str], rows: Sequence[str],
                   empty_message: str, coverage_summary: str, coverage_columns: Sequence[str],
-                  coverage_rows: Sequence[str], extra_css: str = ""):
+                  coverage_rows: Sequence[str], extra_css: str = "", selects: Sequence[Select] = (),
+                  notes_html: str = ""):
+    """selects / notes_html are optional; when left out the page is exactly as before."""
     e = html.escape
     kpi_html = "".join(f'<div class="kpi"><b>{v}</b><span>{e(label)}</span></div>' for v, label in kpis)
     boxes = "".join(f'\n<label><input type="checkbox" id="{f.id}"{" checked" if f.checked else ""}> {e(f.label)}</label>'
@@ -65,6 +84,12 @@ def render_report(path: Path, *, page_title: str, heading: str, subtitle: str,
     head = "".join(f"<th>{e(c)}</th>" for c in columns)
     chead = "".join(f"<th>{e(c)}</th>" for c in coverage_columns)
     js = JS.replace("__FILTERS__", json.dumps([{"id": f.id, "sel": f.sel, "mode": f.mode} for f in filters]))
+    if selects:
+        boxes += "".join(
+            f'\n<label>{e(x.label)} <select id="{x.id}"><option value="">all</option>'
+            + "".join(f'<option value="{e(o)}">{e(o)}</option>' for o in x.options) + "</select></label>"
+            for x in selects)
+        js += "\n" + SELECT_JS.replace("__SELECTS__", json.dumps([{"id": x.id, "attr": x.attr} for x in selects]))
     empty = f"<tr><td colspan={len(columns)}>{e(empty_message)}</td></tr>"
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,7 +99,7 @@ def render_report(path: Path, *, page_title: str, heading: str, subtitle: str,
 </style></head><body>
 <h1>{e(heading)}</h1>
 <div class="sub">{e(subtitle)}</div>
-<div class="kpis">{kpi_html}</div>
+<div class="kpis">{kpi_html}</div>{notes_html}
 <div class="bar"><input type="search" id="q" placeholder="{e(search_placeholder)}">{boxes}</div>
 <table id="jobs"><thead><tr>{head}</tr></thead>
 <tbody>{''.join(rows) or empty}</tbody></table>

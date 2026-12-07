@@ -2,8 +2,8 @@
 
 General rules (Jabir's profile, politeness, salary honesty, never deleting `seen.json` /
 `history/`) are in the root `CLAUDE.md`. The spec is `docs/corporate-scout-spec.md`.
-Status: Phases 3 (crawler) and 4 (filters + NEW tracking) built. Salary (Phase 5) and the HTML
-report (Phase 6) are next.
+Status: Phases 3 (crawler), 4 (filters + NEW tracking) and 5 (salary + HTML report, brought
+forward from Phase 6 at Jabir's request) built.
 
 ## Files
 - `companies.csv`: the company list. Columns: `name, category, homepage, careers_url, ats,
@@ -25,7 +25,8 @@ report (Phase 6) are next.
 - `filters.py` + `config.yaml`: location → role → experience → education → flags → fit.
   - Experience: every required-years mention is read (digits, "Three (03)", "6 months", ranges);
     ages, company history and "preferred" mentions are skipped. Alternatives in one sentence take
-    the lower figure; across sentences the **strictest** counts. ≤2 → normal; max >2 → ⚠ `>2 yrs`;
+    the lower figure. A short **"Experience: 1-3 Years" field wins** over sentences in the body;
+    with no field, the **strictest** sentence counts. ≤2 → normal; max >2 → ⚠ `>2 yrs`;
     min 3 → ⚠ `3 yrs asked`; ≥4 → dropped. "Freshers welcome" overrides only a ≤2-year minimum.
     "Senior …" with ≤2 years → ⚠ `senior title`; senior title with no years → dropped.
   - Location: Dhaka areas / greater Dhaka / remote-open-to-BD kept; other cities, foreign places
@@ -42,6 +43,17 @@ report (Phase 6) are next.
 - `tests/fixtures/filters/cases.yaml`: 80 real postings labelled keep/warn/drop by hand (from the
   rules, before the code). `pytest tests/test_filters.py -s` prints agreement and every mismatch.
   When Jabir changes a label, fix the rule (or config.yaml), not the label.
+- `report.py`: `report.html` (via `common/report.py`, same look as the lecturer report). NEW
+  badge, eligible first then ⚠ close calls, status open/expired/unknown, tentative salary, flags,
+  fit, filters (hide expired, only new, hide ⚠, hide internships, only remote, category) and a
+  site-coverage table. `--open` opens it; `--have-masters` drops the Master's warning.
+- Salary (`salary/estimate.py`): posting → betonkemon (**disabled**: its terms §5 forbid
+  scraping, see `salary/BETONKEMON_NOTES.md`) → `salary/salary_reference.csv` → none. Columns
+  `salary_listed, salary_min_bdt, salary_max_bdt, salary_source, salary_note`. An estimate has
+  `salary_source = reference table: <site>` and shows in italics as "est." with the source on
+  hover; it never looks like a listed salary. Jabir may add rows by hand (e.g. figures he looked
+  up on betonkemon himself, source `betonkemon.com (manual, DATE)`); those win ties.
+- `python -m common.index` writes `output/index.html` linking both reports (run_daily.* runs it).
 - `structured.py`: schema.org JobPosting (JSON-LD and microdata). `posting.py`: the `Posting` record.
 - `site_status.csv` notes say when a page reads "No jobs found" (so 0 is real), when a
   CAPTCHA / firewall page was served (`scanned_ok` = false: nothing is closed from that run),
