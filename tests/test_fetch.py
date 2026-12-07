@@ -86,3 +86,25 @@ def test_robots_served_as_html_is_ignored_and_crawl_delay_sets_gap(monkeypatch):
     assert f.allowed("https://a.com/careers")
     assert f.allowed("https://b.com/careers")
     assert f.throttle._host_gap["b.com"] == 3.0
+
+
+def _resp(body: bytes, ctype: str):
+    import requests
+    r = requests.Response()
+    r._content = body
+    r.headers["content-type"] = ctype
+    r.encoding = requests.utils.get_encoding_from_headers(r.headers)
+    return r
+
+
+def test_decode_html_charsets():
+    from common.fetch import decode_html
+    page = '<html><head><meta charset="UTF-8"></head><body>Manager – Finance · Dhaka</body></html>'
+    # No charset in the header: requests would say ISO-8859-1 and garble this.
+    assert "Manager – Finance · Dhaka" in decode_html(_resp(page.encode("utf-8"), "text/html"))
+    no_meta = "<p>Jr. Executive – ঢাকা</p>"
+    assert decode_html(_resp(no_meta.encode("utf-8"), "text/html")) == no_meta
+    latin = "<meta charset='iso-8859-1'><p>Café</p>"
+    assert "Café" in decode_html(_resp(latin.encode("latin-1"), "text/html"))
+    # A charset in the header wins, as before.
+    assert decode_html(_resp("Café".encode("latin-1"), "text/html; charset=ISO-8859-1")) == "Café"

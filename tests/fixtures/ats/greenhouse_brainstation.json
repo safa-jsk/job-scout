@@ -1,0 +1,171 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/brainstation/jobs/7697136003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5240832003,
+   "location": {
+    "name": "Toronto"
+   },
+   "metadata": [
+    {
+     "id": 4071236003,
+     "name": "Employment Type",
+     "value": "Part-time",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 7697136003,
+   "updated_at": "2026-12-03T10:49:10-05:00",
+   "requisition_id": "2311",
+   "title": "Event Coordinator",
+   "company_name": "BrainStation ",
+   "first_published": "2026-04-10T16:46:11-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;The Event Coordinator is a dynamic role centred around animating the BrainStation campus and demonstrating operational excellence. You will be a key player in delivering a five-star customer experience to every person who comes to our campus. You will engage in creating word of mouth excitement and building brand awareness in the local community. This will involve sharing everything we offer at our campus, from workshops and events, to courses in data, design, development, marketing, product and business.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Customer service and front desk support&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Opening and closing duties for facility&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Maintain facility cleanliness through building walkthroughs and checklisting reporting&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Set up and management of audio/visual equipment (projectors, microphones, tv’s)&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Event execution including setup, teardown, catering and other operational requirements as needed&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Set up and clean up of all food, beverage and hospitality service for courses, workshops and events&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Preparing and packaging student Welcome Boxes&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Continuously contribute to maintaining an exceptional student and/or guest experience&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-weight: 400;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Any other duties as required to ensure day to day facility efficiency&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/",
+   "departments": [
+    {
+     "id": 4008287003,
+     "name": "Operations",
+     "child_ids": [],
+     "parent_id": 4008290003
+    }
+   ],
+   "offices": [
+    {
+     "id": 4004862003,
+     "name": "Toronto ",
+     "location": "482 Front St W, Toronto, Ontario",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/7697136003/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/brainstation/jobs/8219957003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 5891968003,
+   "location": {
+    "name": "Toronto"
+   },
+   "metadata": [
+    {
+     "id": 4071236003,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8219957003,
+   "updated_at": "2026-12-03T10:49:10-05:00",
+   "requisition_id": "2432",
+   "title": "Manager, Enterprise",
+   "company_name": "BrainStation ",
+   "first_published": "2026-11-30T16:07:38-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As a Manager, Enterprise, you will lead engagements with global organizations as they transform for the AI era. Our clients are leaders in their industries, operating across markets worldwide, and we work with their C-suites and business leaders as well as the executives who run their AI, Product, Marketing, Design, and Data teams. The role operates on two fronts. First, you will help these enterprises build durable, organization-wide AI capability: the skills, processes, tools, and digital operating models their people need to work differently. On the second, you will advise executive teams on the digital and AI innovation opportunities emerging in their industries, including how AI will reshape the products they build and the customer experiences they deliver.&lt;/p&gt;\n&lt;p&gt;This is transformation work, and you will be accountable for it. You will lead engagements end to end, own the client relationship day to day, set the strategic direction of the work, and ensure the recommendations we deliver are ones clients act on. You follow developments in AI and digital technology closely and you bring a well-formed point of view on what they mean for how enterprises operate and compete. Working across our teams, you will scope and shape engagements, direct multi-workstream delivery, and carry responsibility for growing your client relationships and the work we do with them. You are credible in front of C-suite audiences, you can manage complexity and ambiguity with composure, and you set the standard for the quality of the work.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Own and grow relationships with C-suite executives, business leaders, and the leaders of AI, Product, Marketing, Design, and Data teams, and position BrainStation as a strategic partner in how their organizations build enterprise-wide AI capability&lt;/li&gt;\n&lt;li&gt;Serve as the senior day-to-day advisor to your clients, leading them through opportunity discovery, managing expectations and stakeholders, and ensuring each engagement delivers measurable value&lt;/li&gt;\n&lt;li&gt;Lead engagements end to end, from scoping and structuring the work through discovery, recommendation, and roadmap, and hold accountability for their quality, timeliness, and outcomes&lt;/li&gt;\n&lt;li&gt;Direct the engagement team&#39;s work, set the analytical approach, review deliverables,",
+   "departments": [
+    {
+     "id": 4008292003,
+     "name": "Growth",
+     "child_ids": [],
+     "parent_id": 4008290003
+    }
+   ],
+   "offices": [
+    {
+     "id": 4004862003,
+     "name": "Toronto ",
+     "location": "482 Front St W, Toronto, Ontario",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/8219957003/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/brainstation/jobs/8219898003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 5891943003,
+   "location": {
+    "name": "New York"
+   },
+   "metadata": [
+    {
+     "id": 4071236003,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8219898003,
+   "updated_at": "2026-12-03T10:49:10-05:00",
+   "requisition_id": "2428",
+   "title": "Manager, Enterprise",
+   "company_name": "BrainStation ",
+   "first_published": "2026-11-30T15:33:29-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As a Manager, Enterprise, you will lead engagements with global organizations as they transform for the AI era. Our clients are leaders in their industries, operating across markets worldwide, and we work with their C-suites and business leaders as well as the executives who run their AI, Product, Marketing, Design, and Data teams. The role operates on two fronts. First, you will help these enterprises build durable, organization-wide AI capability: the skills, processes, tools, and digital operating models their people need to work differently. On the second, you will advise executive teams on the digital and AI innovation opportunities emerging in their industries, including how AI will reshape the products they build and the customer experiences they deliver.&lt;/p&gt;\n&lt;p&gt;This is transformation work, and you will be accountable for it. You will lead engagements end to end, own the client relationship day to day, set the strategic direction of the work, and ensure the recommendations we deliver are ones clients act on. You follow developments in AI and digital technology closely and you bring a well-formed point of view on what they mean for how enterprises operate and compete. Working across our teams, you will scope and shape engagements, direct multi-workstream delivery, and carry responsibility for growing your client relationships and the work we do with them. You are credible in front of C-suite audiences, you can manage complexity and ambiguity with composure, and you set the standard for the quality of the work.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Own and grow relationships with C-suite executives, business leaders, and the leaders of AI, Product, Marketing, Design, and Data teams, and position BrainStation as a strategic partner in how their organizations build enterprise-wide AI capability&lt;/li&gt;\n&lt;li&gt;Serve as the senior day-to-day advisor to your clients, leading them through opportunity discovery, managing expectations and stakeholders, and ensuring each engagement delivers measurable value&lt;/li&gt;\n&lt;li&gt;Lead engagements end to end, from scoping and structuring the work through discovery, recommendation, and roadmap, and hold accountability for their quality, timeliness, and outcomes&lt;/li&gt;\n&lt;li&gt;Direct the engagement team&#39;s work, set the analytical approach, review deliverables,",
+   "departments": [
+    {
+     "id": 4008292003,
+     "name": "Growth",
+     "child_ids": [],
+     "parent_id": 4008290003
+    }
+   ],
+   "offices": [
+    {
+     "id": 4004863003,
+     "name": "New York",
+     "location": "503 Broadway, Penthouse, New York, NY 10012",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/8219898003/ai_opt_out"
+  }
+ ],
+ "meta": {
+  "total": 10
+ }
+}

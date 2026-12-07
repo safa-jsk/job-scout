@@ -1,0 +1,82 @@
+{
+ "jobPostingInfo": {
+  "id": "e7c2dac7a3f5102453634fdf1c640000",
+  "title": "Senior Security Engineer, Detection Engineering",
+  "jobDescription": "<p>NVIDIA Security is seeking a Senior Detection Engineer to join the Detection and Automation Engineering team. On this team, we build reliable detection coverage that helps responders identify real threats quickly, reduce unnecessary noise, and protect NVIDIA&#39;s enterprise, cloud, developer, AI, and production environments. ​Do you enjoy turning sophisticated security signals into detections responders can trust? Can you read an incident write-up, a red-team result, or an unusual authentication pattern and decide what is worth alerting on? We want someone who can move from hypothesis to tested production content and explain the tradeoffs clearly.</p><p></p><p>We work closely with incident response, threat intelligence, security operations, cloud security, and engineering teams. We protect enterprise, cloud, identity, endpoint, collaboration, developer, AI, and production environments. We care about detections that are explainable, measured, maintainable, and useful during real investigations.</p><p></p><p><b>What You&#39;ll Be Doing:</b></p><ul><li><p>Build and tune high-confidence detections across platforms such as Splunk, Microsoft Sentinel / Defender, CrowdStrike, cloud-native logs, identity telemetry, endpoint data, SaaS platforms, and developer systems.</p></li><li><p>Translate incidents, hunts, threat intelligence, red-team findings, and vulnerability context into detection logic we can test and operate.</p></li><li><p>Investigate real telemetry before we alert on it, including field behavior, timing, joins, baselines, and the false positives a responder will actually see.</p></li><li><p>Drive the full detection lifecycle: design, query development, validation, peer review, documentation, deployment, tuning, monitoring, and retirement.</p></li><li><p>Strengthen detection-as-code workflows, including test data, quality checks, metadata, rollout safety, coverage tracking, and detection health reporting.</p></li><li><p>Partner with responders to cut noise, add useful context, improve severity decisions, and build follow-up detections after investigations.</p></li><li><p>Shape logging, normalization, enrichment, and retention requirements when the telemetry we need is missing or hard to use.</p></li><li><p>Coach analysts and engineers through design reviews, query reviews, and clear guidance on what makes a detection credible.</p></li></ul><p></p><p><b>What We Need to See:</b></p><ul><li><p>8&#43; years of experience in detection engineering, security engineering, threat hunting, incident response, SOC engineering, or information security monitoring.</p></li><li><p>A degree in Computer Science, Cybersecurity, Engineering, or equivalent experience</p></li><li><p>Hands-on experience building and tuning detections in a major SIEM or security analytics platform.</p></li><li><p>Strong query and scripting skills, especially SPL, KQL, SQL, Python, or similar languages used to analyze security telemetry and automate repetitive work.</p></li><li><p>Practical understanding of attacker behavior across identity, endpoint, cloud, network, email, collaboration tools, developer infrastructure, secrets, and data theft.</p></li><li><p>Ability to move from raw logs to a production-ready detection, including field semantics, thresholds, joins, baselines, false positives, missing data, and triage context.</p></li><li><p>Comfortable working with Git, code review, automated checks, CI/CD, documentation, and operational ownership of the content you ship.</p></li><li><p>Clear communication and sound judgment. You should be able to explain why a detection matters, what it misses, what we should do next, and when we should choose not to alert.</p></li></ul><p></p><p><b>Ways to Stand Out From the Crowd:</b></p><ul><li><p>You have led or materially improved a detection-as-code program across more than one security platform.</p></li><li><p>Background in cloud, identity, Kubernetes, CI/CD, supply-chain, or AI-tooling attack paths well enough to des",
+  "location": "US, CA, Remote",
+  "additionalLocations": [
+   "US, TX, Remote",
+   "US, NY, Remote"
+  ],
+  "postedOn": "Posted 12 Days Ago",
+  "startDate": "2026-11-25",
+  "timeType": "Full time",
+  "jobReqId": "JR2022836",
+  "jobPostingId": "Senior-Security-Engineer--Detection-Engineering_JR2022836",
+  "jobPostingSiteId": "NVIDIAExternalCareerSite",
+  "country": {
+   "descriptor": "United States of America",
+   "id": "bc33aa3152ec42d4995f4791a106ed09"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "US, CA, Remote",
+   "country": {
+    "descriptor": "United States of America",
+    "id": "bc33aa3152ec42d4995f4791a106ed09",
+    "alpha2Code": "US"
+   }
+  },
+  "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-Security-Engineer--Detection-Engineering_JR2022836",
+  "questionnaireId": "2f2764b3a82910064296831695150000"
+ },
+ "hiringOrganization": {
+  "name": "2100 NVIDIA USA",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Senior Security Engineer",
+   "externalPath": "/job/US-CA-Remote/Senior-Security-Engineer_JR2030615",
+   "timeType": "Full time",
+   "locationsText": "5 Locations",
+   "postedOn": "Posted 8 Days Ago",
+   "startDate": "2026-11-29"
+  },
+  {
+   "title": "Senior Security Research Architect, Confidential Computing",
+   "externalPath": "/job/US-CA-Santa-Clara/Senior-Security-Research-Architect--Confidential-Computing_JR2028101",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 12 Days Ago",
+   "startDate": "2026-11-25"
+  },
+  {
+   "title": "Senior System Software Engineer - Security",
+   "externalPath": "/job/US-CA-Santa-Clara/Senior-System-Software-Engineer---Security_JR2028417-1",
+   "timeType": "Full time",
+   "locationsText": "5 Locations",
+   "postedOn": "Posted 4 Days Ago",
+   "startDate": "2026-12-03"
+  },
+  {
+   "title": "Senior Security Engineer, AI Architecture Patterns",
+   "externalPath": "/job/US-CA-Santa-Clara/Senior-Security-Engineer--AI-Architecture-Patterns_JR2024052",
+   "timeType": "Full time",
+   "locationsText": "5 Locations",
+   "postedOn": "Posted 12 Days Ago",
+   "startDate": "2026-11-25"
+  },
+  {
+   "title": "Senior Infrastructure Security Engineer – EDA Clusters",
+   "externalPath": "/job/US-CA-Remote/Senior-Infrastructure-Security-Engineer---EDA-Clusters_JR2028279",
+   "timeType": "Full time",
+   "locationsText": "5 Locations",
+   "postedOn": "Posted 12 Days Ago",
+   "startDate": "2026-11-25"
+  }
+ ],
+ "userAuthenticated": false
+}

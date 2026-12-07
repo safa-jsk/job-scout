@@ -5,14 +5,14 @@ Two daily scrapers that look for jobs on employers' own websites:
 | tool | finds | status |
 |---|---|---|
 | `lecturer_scout/` | **Lecturer / Contractual Lecturer** posts in **CSE, CS, CE, SWE, IT** and related departments at Bangladeshi private universities. Each posting has its minimum requirements and a **⚠ warning when a Master's degree is required**. | working |
-| `corporate_scout/` | Entry-level (0–2 yrs) CSE-graduate jobs at Dhaka companies (software, telecom, companies with IT departments), with a tentative salary | being built (spec: `docs/corporate-scout-spec.md`) |
+| `corporate_scout/` | Entry-level (0–2 yrs) CSE-graduate jobs at Dhaka companies (software, telecom, companies with IT departments), with a tentative salary | being built: crawler done (Phase 3), filters/salary/report next (spec: `docs/corporate-scout-spec.md`) |
 
 ## Layout
 ```
 common/              shared code: fetching, robots.txt, requirements, seen.json, CSV, HTML report
 salary/              salary parsing and display (estimates come later)
 lecturer_scout/      university scout: scout.py, universities.csv
-corporate_scout/     company scout (coming)
+corporate_scout/     company scout (crawler built; raw postings only for now)
 tests/               pytest, offline (fixtures in tests/fixtures/); regression/ replays recorded runs
 docs/                specs and the company seed list
 tessdata/            OCR language data (English + Bangla), shared

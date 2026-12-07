@@ -52,6 +52,25 @@ def clean_url(base: str, href: str) -> str | None:
     return u if u.startswith("http") else None
 
 
+META_CHARSET_RE = re.compile(rb"""<meta[^>]+charset\s*=\s*["']?\s*([A-Za-z0-9_\-:.]+)""", re.I)
+
+
+def decode_html(r) -> str:
+    """Page text with the right charset. requests falls back to ISO-8859-1 when the header names
+    no charset, which garbles UTF-8 pages ('Manager â Finance'): then use the page's
+    <meta charset>, else UTF-8 if the bytes decode as UTF-8, else requests' guess."""
+    if "charset" in (r.headers.get("content-type") or "").lower():
+        return r.text
+    raw = r.content
+    m = META_CHARSET_RE.search(raw[:4096])
+    for enc in ([m.group(1).decode("ascii", "ignore")] if m else []) + ["utf-8"]:
+        try:
+            return raw.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return raw.decode(r.apparent_encoding or "latin-1", errors="replace")
+
+
 class HostThrottle:
     """Keeps requests to one host at least `gap` seconds apart, across all worker threads.
     Each caller reserves the next free slot under a lock, then sleeps outside it."""
@@ -246,7 +265,7 @@ class Fetcher:
         ctype = r.headers.get("content-type", "")
         if "html" not in ctype and "xml" not in ctype and ctype:
             return None
-        text = r.text
+        text = decode_html(r)
         final = r.url
         spa_route = "#/" in url or "#!/" in url
         if spa_route:
