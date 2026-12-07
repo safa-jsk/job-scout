@@ -68,3 +68,10 @@ def test_percent_encoding_is_normalised():
     r = RobotsTxt("User-agent: *\nDisallow: /job%20list\n")
     assert not r.can_fetch("JobScout", "https://a.com/job list")
     assert not r.can_fetch("JobScout", "https://a.com/job%20list")
+
+
+def test_crawl_delay_of_the_applicable_group():
+    r = RobotsTxt("User-agent: *\nAllow: /\nCrawl-delay: 1\n\nUser-agent: slowbot\nCrawl-delay: 30\n")
+    assert r.crawl_delay("JobScout") == 1.0
+    assert r.crawl_delay("slowbot") == 30.0
+    assert RobotsTxt("User-agent: *\nDisallow: /x\n").crawl_delay("JobScout") is None

@@ -1,0 +1,177 @@
+name,category,homepage,careers_url,ats,ats_id,dhaka_office,notes,verified_on
+AB Bank,bank,https://www.abbl.com,,unknown,,yes,careers link found but did not load: HTTP 502,
+Bangladesh Bank,bank,https://www.bb.org.bd,https://erecruitment.bb.org.bd/,html,,yes,,2026-12-07
+Bank Asia,bank,https://www.bankasia-bd.com,https://www.bankasia-bd.com/about/career,bdjobs,https://bdjobs.com/h/details/1467579?ln=1,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+BRAC Bank,bank,https://www.bracbank.com,https://www.bracbank.com/en/career,html,,yes,,2026-12-07
+Citi Bangladesh,bank,https://www.citigroup.com,https://jobs.citi.com/location/bangladesh-jobs/287/1210997/2,html,,unknown,"hand-checked: Citi careers site, Bangladesh location list",2026-12-07
+Community Bank Bangladesh,bank,https://www.communitybankbd.com,https://www.communitybankbd.com/career/,bdjobs,http://www.bdjobs.com/,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+Dhaka Bank,bank,https://dhakabankltd.com,,unknown,,yes,no careers page at the usual paths,
+Dutch-Bangla Bank,bank,https://www.dutchbanglabank.com,,unknown,,yes,no careers page at the usual paths,
+Eastern Bank (EBL),bank,https://www.ebl.com.bd,http://ebl.bdjobs.com/,bdjobs,bdjobs.com/,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+HSBC Bangladesh,bank,https://www.hsbc.com.bd,https://apply.careers.hsbc.com/search/?q=&locationsearch=Bangladesh,html,,yes,hand-checked: SuccessFactors career site (server-rendered); Dhaka/Dhanmondi listings,2026-12-07
+IDLC Finance,bank,https://idlc.com,https://idlc.com/careers,html,,unknown,,2026-12-07
+IFIC Bank,bank,https://www.ificbank.com.bd,https://ificbank.com.bd/careers,html,,unknown,,2026-12-07
+IPDC Finance,bank,https://www.ipdcbd.com,https://ipdc.com/career,html,,yes,,2026-12-07
+Islami Bank Bangladesh,bank,https://www.islamibankbd.com,,unknown,,yes,careers link found but did not load: timeout,
+Jamuna Bank,bank,https://jamunabankbd.com,https://jamunabankbd.com/careers/,html,,yes,,2026-12-07
+LankaBangla Finance,bank,https://www.lankabangla.com,,unknown,,unknown,careers link found but did not load: HTTP 403,
+Mercantile Bank,bank,https://mblbd.com,https://mblbd.com/home/mblcareer,bdjobs,bdjobs.com/mercantile-bank-plc-/mercantile69b.html,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+Mutual Trust Bank,bank,https://www.mutualtrustbank.com,https://www.mutualtrustbank.com/about-us/career/,html,,yes,,2026-12-07
+NCC Bank,bank,https://www.nccbank.com.bd,https://www.nccbank.com.bd/Career,bdjobs,bdjobs.com/national-credit-and-commerce-bank-plc/nccbank18a.html,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+One Bank,bank,https://www.onebank.com.bd,https://career.onebank.com.bd/career/,html,,yes,,2026-12-07
+Prime Bank,bank,https://www.primebank.com.bd,https://www.primebank.com.bd/career,html,,yes,,2026-12-07
+Pubali Bank,bank,https://www.pubalibangla.com,,unknown,,unknown,homepage: HTTP 403; no careers link on homepage,
+Southeast Bank,bank,https://www.southeastbank.com.bd,,unknown,,yes,careers link found but did not load: DNS / connection failed,
+Standard Chartered Bangladesh,bank,https://www.sc.com/bd,https://career2.successfactors.eu/careers?company=standardch,html,,yes,"hand-checked: SuccessFactors portal, but its robots.txt disallows bots: cannot be read",2026-12-07
+The City Bank,bank,https://www.thecitybank.com,https://www.citybankplc.com/p/careers,html,,unknown,,2026-12-07
+Trust Bank,bank,https://www.tblbd.com,https://www.tblbd.com/trust-bank-careers/,html,,yes,,2026-12-07
+United Commercial Bank (UCB),bank,https://www.ucb.com.bd,https://www.ucb.com.bd/career/life-at-ucb/,html,,yes,,2026-12-07
+ACI,conglomerate,https://www.aci-bd.com,,unknown,,yes,careers link found but did not load: timeout,
+Akij Group,conglomerate,https://www.akij.net,https://www.akij.net/careers,html,,yes,,2026-12-07
+Bashundhara Group,conglomerate,https://www.bashundharagroup.com,,unknown,,unknown,homepage: robots.txt disallows; no careers link on homepage,
+Beximco,conglomerate,https://www.beximco.com,,unknown,,yes,no careers page at the usual paths,
+Meghna Group of Industries,conglomerate,https://www.mgi.org,https://www.mgi.org/career,html,,yes,,2026-12-07
+PRAN-RFL Group,conglomerate,https://www.prangroup.com,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Rahimafrooz,conglomerate,https://www.rahimafrooz.com,https://www.rahimafrooz.com/career/,html,,yes,careers page asks for CVs by email (recruitment@rahimafrooz.com),2026-12-07
+Transcom Group,conglomerate,https://www.transcombd.com,https://www.transcombd.com/career,html,,yes,,2026-12-07
+Walton,conglomerate,https://waltonbd.com,,unknown,,yes,"corporate office Bashundhara, Dhaka; main plant Chandra, Gazipur (greater-dhaka); no careers page at the usual paths",
+Arogga,ecommerce,https://www.arogga.com,https://www.arogga.com/career,html,,yes,,2026-12-07
+Bikroy,ecommerce,https://bikroy.com,,unknown,,yes,"bikroy.com/jobs is its public classifieds board, not its own careers page",
+Chaldal,ecommerce,https://chaldal.com,https://chaldal.tech/,html,,yes,hand-checked: engineering site chaldal.tech; chaldal.com/careers is 404,2026-12-07
+Daraz Bangladesh,ecommerce,https://www.daraz.com.bd,https://www.daraz.com.bd/careers,html,,yes,,2026-12-07
+foodpanda Bangladesh,ecommerce,https://www.foodpanda.com.bd,https://careers.deliveryhero.com/,html,,unknown,hand-checked: foodpanda.com.bd answers 403; Delivery Hero group careers site (needs Bangladesh filter),2026-12-07
+Othoba,ecommerce,https://www.othoba.com,https://othoba.com/career,html,,yes,,2026-12-07
+Paperfly,ecommerce,https://paperfly.com.bd,https://paperfly.com.bd/careers,html,,yes,,2026-12-07
+Pathao,ecommerce,https://pathao.com,https://careers.pathao.com/,html,,yes,,2026-12-07
+Pickaboo,ecommerce,https://www.pickaboo.com,http://www.pickaboo.com/career/,html,,yes,,2026-12-07
+Rokomari,ecommerce,https://www.rokomari.com,,unknown,,yes,"/career is a book category, not a careers page",
+Shajgoj,ecommerce,https://www.shajgoj.com,,unknown,,yes,no careers page at the usual paths,
+Shohoz,ecommerce,https://www.shohoz.com,,unknown,,yes,careers link points back to the homepage,
+ShopUp,ecommerce,https://shopup.org,https://shopup.org/career,html,,yes,,2026-12-07
+Truck Lagbe,ecommerce,https://trucklagbe.com,https://trucklagbe.com/career/,html,,yes,,2026-12-07
+aamarPay,fintech,https://aamarpay.com,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+bKash,fintech,https://www.bkash.com,https://www.bkash.com/en/career,html,,yes,hand-checked: site answers HTTP 403 to automated requests (not worked around); CVs also to career@bkash.com,2026-12-07
+Nagad,fintech,https://nagad.com.bd,https://nagad.com.bd/bn/career/,html,,unknown,,2026-12-07
+shurjoPay,fintech,https://shurjopay.com.bd,,unknown,,yes,no careers page at the usual paths,
+SSL Wireless (SSLCOMMERZ),fintech,https://www.sslwireless.com,https://www.sslwireless.com/careers,html,,yes,,2026-12-07
+SureCash,fintech,https://surecash.net,https://surecash.net/?page_id=1004399,html,,yes,,2026-12-07
+TallyKhata,fintech,https://tallykhata.com,,unknown,,yes,no careers page at the usual paths,
+Trust Axiata Pay (tap),fintech,https://www.trustaxiatapay.com,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Upay,fintech,https://www.upaybd.com,,unknown,,yes,no careers page at the usual paths,
+British American Tobacco Bangladesh,fmcg,https://www.batbangladesh.com,https://www.batbangladesh.com/careers,html,,unknown,,2026-12-07
+Japan Tobacco International Bangladesh,fmcg,https://www.jti.com,https://www.jti.com/en/careers/behind-the-scenes,html,,unknown,ATS successfactors: render-only / not supported,2026-12-07
+Marico Bangladesh,fmcg,https://www.marico.com/bangladesh,https://marico.com/bangladesh/careers/life-at-marico,html,,unknown,,2026-12-07
+Nestle Bangladesh,fmcg,https://www.nestle.com.bd,,unknown,,unknown,homepage: HTTP 403; no careers link on homepage,
+Unilever Bangladesh,fmcg,https://www.unilever.com.bd,https://careers.unilever.com/en/location/bangladesh-jobs/34155/1210997/2,html,,yes,hand-checked: unilever.com.bd answers HTTP 403; careers.unilever.com Bangladesh list works,2026-12-07
+Aamra Networks,isp,https://www.aamra.com.bd,,unknown,,yes,careers link found but did not load: timeout,
+ADN Telecom,isp,https://www.adntel.com.bd,,unknown,,unknown,homepage: HTTP 403; no careers link on homepage,
+Agni Systems,isp,https://www.agni.com,https://agni.com/career/,bdjobs,https://jobs.bdjobs.com/jobdetails.asp?id=1307328&#038;fcatId=9&#038;ln=1,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+Amber IT,isp,https://www.amberit.com.bd,,unknown,,yes,no careers page at the usual paths,
+BDCOM Online,isp,https://www.bdcom.com,,unknown,,yes,no careers page at the usual paths,
+Carnival Internet,isp,https://www.carnival.com.bd,,unknown,,yes,no careers page found (/career is 404),
+Dot Internet,isp,https://dotinternetbd.com,,unknown,,yes,no careers page at the usual paths,
+Fiber@Home,isp,https://www.fiberathome.net,https://www.fiberathome.net/career,html,,yes,,2026-12-07
+Link3 Technologies,isp,https://www.link3.net,https://www.link3.net/career,html,,yes,careers page asks for CVs by email (jobs@link3.net),2026-12-07
+Summit Communications,isp,https://www.summitcommunications.net,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Berger Paints Bangladesh,other,https://www.bergerbd.com,https://www.bergerbd.com/career/,html,,yes,ATS successfactors: render-only / not supported,2026-12-07
+BRAC,other,https://www.brac.net,https://careers.brac.net/,html,,yes,,2026-12-07
+"icddr,b",other,https://www.icddrb.org,https://www.icddrb.org/career,html,,yes,,2026-12-07
+iFarmer,other,https://ifarmer.asia,https://www.ifarmer.asia/careers,html,,yes,,2026-12-07
+Maya,other,https://maya.com.bd,,unknown,,yes,no careers page at the usual paths,
+Praava Health,other,https://praavahealth.com,https://www.praavahealth.com/about/careers/,html,,yes,,2026-12-07
+PwC Bangladesh,other,https://www.pwc.com/bd,,unknown,,unknown,homepage: HTTP 403; no careers link on homepage,
+Singer Bangladesh,other,https://www.singerbd.com,,unknown,,unknown,homepage: HTTP 403; no careers link on homepage,
+Beximco Pharmaceuticals,pharma,https://www.beximcopharma.com,http://www.beximco-pharma.com/career/,html,,yes,,2026-12-07
+Incepta Pharmaceuticals,pharma,https://www.inceptapharma.com,https://www.inceptapharma.com/career/,html,,yes,,2026-12-07
+Renata,pharma,https://www.renata-ltd.com,https://www.renata-ltd.com/career,html,,yes,,2026-12-07
+Square Pharmaceuticals,pharma,https://www.squarepharma.com.bd,https://squarepharma.com.bd/career_4.php,html,,yes,,2026-12-07
+10 Minute School,software,https://10minuteschool.com,https://10minuteschool.com/career/,html,,yes,hand-checked: careers page; applications via Google Forms,2026-12-07
+6sense Technologies,software,https://6sensehq.com,https://www.6sensehq.com/career,html,,yes,,2026-12-07
+Akij iBOS,software,https://www.ibos.io,,unknown,,yes,no careers page found (only an about page),
+Apsis Solutions,software,https://apsissolutions.com,https://apsissolutions.com/career/,html,,yes,,2026-12-07
+Arena Phone BD,software,https://www.arenaphonebd.com,https://www.arenaphonebd.com/page/careers,html,,yes,,2026-12-07
+Astha IT,software,https://www.asthait.com,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Augmedix Bangladesh,software,https://augmedix.com,https://www.augmedix.com/careers,html,,unknown,,2026-12-07
+bdCalling IT,software,https://bdcalling.com,,unknown,,yes,no careers page at the usual paths,
+Bdtask,software,https://www.bdtask.com,https://www.bdtask.com/career.php,html,,yes,,2026-12-07
+BitMascot,software,https://www.bitmascot.com,https://www.bitmascot.com/careers/,html,,unknown,,2026-12-07
+BJIT Group,software,https://bjitgroup.com,https://bjitgroup.com/career,html,,yes,,2026-12-07
+Bondstein Technologies,software,https://bondstein.com,,unknown,,yes,no careers page at the usual paths,
+Bongo,software,https://bongobd.com,https://bongobd.com/careers,html,,yes,,2026-12-07
+BRAC IT Services (biTS),software,https://bracits.com,https://www.bracits.com/career/,html,,yes,,2026-12-07
+Brain Craft,software,https://www.braincraftapps.com,https://www.braincraftapps.com/work-with-us,html,,yes,,2026-12-07
+Brain Station 23,software,https://brainstation-23.com,,unknown,,unknown,homepage: HTTP 520; no careers link on homepage,
+Business Automation Ltd,software,https://www.batworld.com,https://ba-systems.com/careers,html,,unknown,,2026-12-07
+Cefalo Bangladesh,software,https://www.cefalo.com,https://career.cefalo.com/,html,,yes,,2026-12-07
+Craftsmen,software,https://www.craftsmenltd.com,https://careers.craftsmensoftware.com/,html,,yes,,2026-12-07
+DataSoft Systems Bangladesh,software,https://datasoft-bd.com,https://datasoft-bd.com/career,html,,yes,,2026-12-07
+Divine IT,software,https://www.divineit.net,https://www.divineit.net/about/careers/,html,,yes,,2026-12-07
+Dohatec New Media,software,https://www.dohatec.com.bd,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Dream71 Bangladesh,software,https://dream71.com,https://dream71.com/career,html,,yes,,2026-12-07
+Dynamic Solution Innovators (DSi),software,https://www.dsinnovators.com,https://app.hrythmic.com/recruit/openings/company/dsinnovators/,html,,yes,,2026-12-07
+Echologyx,software,https://www.echologyx.com,https://careers.echologyx.com/,html,,yes,,2026-12-07
+eGeneration,software,https://egeneration.co,https://www.egeneration.co/career.html,html,,yes,careers page asks for CVs by email (hr@egeneration.co),2026-12-07
+Enosis Solutions,software,https://enosisbd.com,,unknown,,yes,"www. answers 502, enosisbd.com works; no careers page found; office Gulshan 1 (Built In)",
+ERA InfoTech,software,https://www.erainfotechbd.com,https://www.erainfotechbd.com/careers,html,,yes,,2026-12-07
+Exabyting,software,https://exabyting.com,https://life.exabyting.com/,html,,yes,,2026-12-07
+Field Nation Bangladesh,software,https://fieldnation.com,https://fieldnation.com/careers,lever,fieldnation,unknown,,2026-12-07
+Genex Infosys,software,https://genexinfosys.com,https://genexinfosys.com/career,html,,yes,,2026-12-07
+Hishab Technologies,software,https://hishab.co,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+IBCS-PRIMAX,software,https://www.ibcs-primax.com,https://www.ibcs-primax.com/career,html,,yes,,2026-12-07
+Inflexion Point,software,https://inflexionpointbd.com,https://inflexionpointbd.com/career.html,html,,yes,,2026-12-07
+Interactive Cares,software,https://interactivecares.com,,unknown,,unknown,homepage: HTTP 530; no careers link on homepage,
+JoulesLabs,software,https://jouleslabs.com,https://career.jouleslabs.com/,html,,yes,,2026-12-07
+Kaz Software,software,https://kaz.com.bd,https://www.kaz.com.bd/company/career,html,,yes,,2026-12-07
+Kona Software Lab,software,https://konasl.com,https://konasl.com/careers,html,,yes,,2026-12-07
+LEADS Corporation,software,https://www.leads.com.bd,,unknown,,unknown,leads-bd.com redirects to leads.com.bd; no careers page; CVs to recruitment@leads-bd.com (LinkedIn post),
+Mediasoft Data Systems,software,https://www.mediasoftbd.com,https://career.mediasoftbd.com/,html,,yes,,2026-12-07
+Millennium Information Solution,software,https://www.mislbd.com,https://mislbd.com/careers/,html,,yes,,2026-12-07
+Monstarlab Bangladesh,software,https://monstar-lab.com/bd,,unknown,,unknown,Bangladesh careers page not found (404),
+Mysoft Heaven,software,https://mysoftheaven.com,https://mysoftheaven.com/career,html,,yes,,2026-12-07
+Nagorik Technologies,software,https://nagorik.tech,https://nagorik.tech/careers,html,,yes,,2026-12-07
+Next Ventures,software,https://nextventures.io,https://nextventures.io/career,html,,yes,,2026-12-07
+Notionhive,software,https://notionhive.com,https://notionhive.com/career,html,,yes,,2026-12-07
+Ollyo,software,https://ollyo.com,https://ollyo.com/careers/,html,,yes,,2026-12-07
+Optimizely (Dhaka),software,https://www.optimizely.com,https://www.optimizely.com/company/life-at-optimizely,smartrecruiters,Optimizely,unknown,,2026-12-07
+Orbitax Bangladesh,software,https://www.orbitax.com,,unknown,,unknown,no careers page at the usual paths,
+Ostad,software,https://ostad.app,,unknown,,yes,no careers page found (the 'career' link is a CCNA webinar),
+Pi Labs Bangladesh,software,https://pilabsbd.com,https://www.pilabsbd.com/career/,html,,yes,,2026-12-07
+Pioneer Alpha,software,https://pioneeralpha.com,https://pioneeralpha.com/careers,html,,yes,,2026-12-07
+Polygon Technology,software,https://polygontechnology.io,https://careers.smartrecruiters.com/PolygonTechnology,smartrecruiters,PolygonTechnology,yes,hand-checked: SmartRecruiters board (read as HTML: api.smartrecruiters.com robots.txt blocks bots); Banani office,2026-12-07
+Programming Hero,software,https://www.programming-hero.com,,unknown,,yes,no careers page at the usual paths,
+ReliSource Technologies,software,https://www.relisource.com,https://www.relisource.com/careers/,html,,unknown,,2026-12-07
+REVE Systems,software,https://www.revesoft.com,https://www.revesoft.com/career,html,,unknown,,2026-12-07
+Riseup Labs,software,https://riseuplabs.com,https://riseuplabs.com/career/,html,,yes,,2026-12-07
+Samsung R&D Institute Bangladesh,software,https://research.samsung.com/srbd,https://jobs.bdjobs.com/jobdetails.asp?id=1241844&ln=1&JobKeyword=Principal%20Professional,bdjobs,https://jobs.bdjobs.com/jobdetails.asp?id=1241844&ln=1&JobKeyword=Principal%20Professional,yes,"careers link goes to bdjobs (link only, never fetched)",2026-12-07
+SELISE Digital Platforms,software,https://selisegroup.com,https://selisegroup.com/about-us/,html,,yes,,2026-12-07
+Sheba Platform,software,https://www.sheba.xyz,,unknown,,yes,no careers page at the usual paths,
+Shikho,software,https://shikho.com,https://shikho.freshteam.com/jobs,html,,yes,,2026-12-07
+Sigmind.ai,software,https://sigmind.ai,,unknown,,unknown,homepage: timeout; no careers link on homepage,
+Smart Technologies (BD),software,https://www.smartbd.com,https://smartbd.com/jobs/,html,,yes,,2026-12-07
+SoftBD,software,https://softbdltd.com,,unknown,,yes,no careers page at the usual paths,
+Southtech Group,software,https://www.southtechgroup.com,https://career.southtechgroup.com/,html,,yes,,2026-12-07
+Spectrum Engineering Consortium,software,https://www.spectrum-bd.com,,unknown,,yes,no careers page at the usual paths,
+SSD-TECH,software,https://ssd-tech.com,,unknown,,yes,no careers page at the usual paths,
+Strativ,software,https://strativ.se,,unknown,,unknown,no careers page at the usual paths,
+Streams Tech,software,https://streamstech.com,https://streamstech.com/careers,html,,yes,,2026-12-07
+Synesis IT,software,https://synesisit.com.bd,https://synesisitltd.com/career/,html,,yes,,2026-12-07
+Technohaven,software,https://technohaven.com,https://technohaven.com/career/,html,,yes,,2026-12-07
+Tekarsh,software,https://tekarsh.com,https://tekarsh.com/career,html,,yes,,2026-12-07
+Therap (BD),software,https://www.therapbd.com,https://therap.hire.trakstar.com/,html,,yes,,2026-12-07
+Tiger IT Bangladesh,software,https://www.tigerit.com,https://hotjobs.bdjobs.com/jobs/tigeritbd/tigeritbd2.htm,bdjobs,https://hotjobs.bdjobs.com/jobs/tigeritbd/tigeritbd2.htm,yes,no careers page on tigerit.com; posts on bdjobs (link only); CVs to careers@tigerit.com,2026-12-07
+Ulkasemi,software,https://ulkasemi.com,https://ulkasemi.com/career,html,,yes,,2026-12-07
+Vivasoft,software,https://vivasoftltd.com,https://vivasoftltd.com/career/,html,,yes,,2026-12-07
+W3 Engineers,software,https://w3engineers.com,https://w3engineers.com/careers/,html,,yes,,2026-12-07
+weDevs,software,https://wedevs.com,https://wedevs.com/career/,html,,yes,,2026-12-07
+Welldev,software,https://welldev.io,https://www.welldev.io/careers,html,,yes,,2026-12-07
+WPDeveloper,software,https://wpdeveloper.com,https://wpdeveloper.com/jobs/,html,,yes,,2026-12-07
+Zaag Systems,software,https://zaagsys.com,https://zaagsys.com/career,html,,yes,,2026-12-07
+Banglalink,telecom,https://www.banglalink.net,,html,,unknown,no careers link on homepage; ATS oracle: render-only / not supported,2026-12-07
+Banglalink Digital (Toffee),telecom,https://www.toffeelive.com,https://toffeelive.com:443/en/careers,html,,unknown,,2026-12-07
+edotco Bangladesh,telecom,https://www.edotcogroup.com,https://www.edotcogroup.com/life-edotco,html,,yes,,2026-12-07
+Ericsson Bangladesh,telecom,https://www.ericsson.com,https://jobs.ericsson.com/careers?location=Bangladesh,html,,yes,hand-checked: ATS successfactors: render-only; filtered to Bangladesh,2026-12-07
+Grameenphone,telecom,https://www.grameenphone.com,https://www.grameenphone.com/about/career,html,,yes,hand-checked: GP roles are also listed on telenor.com/career/open-positions,2026-12-07
+Huawei Technologies Bangladesh,telecom,https://www.huawei.com/bd,,unknown,,unknown,huawei.com/bd/careers redirects to the global site; no Bangladesh listings found,
+Nokia Solutions and Networks Bangladesh,telecom,https://www.nokia.com,https://jobs.nokia.com/en/sites/CX_1,html,,unknown,hand-checked: ATS oracle: render-only; needs a Bangladesh filter,2026-12-07
+Robi Axiata,telecom,https://www.robi.com.bd,https://robicareer.com/,html,,yes,,2026-12-07
+Teletalk Bangladesh,telecom,https://www.teletalk.com.bd,,unknown,,unknown,homepage: timeout; no careers link on homepage,

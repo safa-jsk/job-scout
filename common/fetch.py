@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent   # repo root (tessdata/)
 TIMEOUT = 25
 MAX_PDF_BYTES = 15 * 1024 * 1024
 MIN_HOST_GAP = 0.5   # seconds between two requests to the same host, across all threads
+MAX_CRAWL_DELAY = 10.0   # a robots.txt Crawl-delay above this is capped
 
 SKIP_EXT = re.compile(r"\.(?:zip|rar|docx?|xlsx?|pptx?|mp4|mp3|avi|css|js|ico|svg)(?:\?|$)", re.I)
 IMG_EXT = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:\?|$)", re.I)
@@ -58,14 +59,19 @@ class HostThrottle:
     def __init__(self, gap: float = MIN_HOST_GAP):
         self.gap = gap
         self._next: dict[str, float] = {}
+        self._host_gap: dict[str, float] = {}   # longer gaps from robots.txt Crawl-delay
         self._lock = threading.Lock()
+
+    def set_host_gap(self, url: str, gap: float):
+        with self._lock:
+            self._host_gap[urlparse(url).netloc.lower()] = gap
 
     def wait(self, url: str):
         host = urlparse(url).netloc.lower()
         with self._lock:
             now = time.monotonic()
             slot = max(now, self._next.get(host, 0.0))
-            self._next[host] = slot + self.gap
+            self._next[host] = slot + max(self.gap, self._host_gap.get(host, 0.0))
         if slot > now:
             time.sleep(slot - now)
 
@@ -84,6 +90,7 @@ class Fetcher:
         self._robots: dict[str, RobotsTxt | None] = {}
         self._robots_locks: dict[str, threading.Lock] = {}
         self._robots_guard = threading.Lock()
+        self.failures: dict[str, str] = {}   # url -> why the last GET failed ("HTTP 403", "timeout"…)
         if render:
             try:
                 from playwright.sync_api import sync_playwright  # noqa: F401
@@ -154,12 +161,18 @@ class Fetcher:
         """None = no usable robots.txt (missing, error, non-200): everything allowed."""
         self.throttle.wait(root)
         try:
-            r = self.session.get(root + "/robots.txt", timeout=10, verify=False)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                r = self.session.get(root + "/robots.txt", timeout=10, verify=False)
         except requests.RequestException:
             return None
-        if r.status_code != 200:
-            return None
-        return RobotsTxt(r.text)
+        if r.status_code != 200 or "html" in r.headers.get("content-type", "").lower():
+            return None   # some sites answer robots.txt with their HTML homepage
+        rp = RobotsTxt(r.text)
+        delay = rp.crawl_delay(self.product_token)
+        if delay:
+            self.throttle.set_host_gap(root, min(delay, MAX_CRAWL_DELAY))
+        return rp
 
     # ---- fetching --------------------------------------------------------- #
     def get(self, url: str, insecure_ok: bool = True) -> requests.Response | None:
@@ -168,6 +181,7 @@ class Fetcher:
         ATS / JSON APIs pass insecure_ok=False."""
         if not self.allowed(url):
             log.debug("robots.txt disallows %s", url)
+            self.failures[url] = "robots.txt disallows"
             return None
         verifies = (True, False) if insecure_ok else (True,)
         for attempt in range(2):
@@ -179,14 +193,49 @@ class Fetcher:
                         r = self.session.get(url, timeout=TIMEOUT, verify=verify, allow_redirects=True)
                     if r.status_code >= 400:
                         log.debug("HTTP %s for %s", r.status_code, url)
+                        self.failures[url] = f"HTTP {r.status_code}"
                         return None
+                    self.failures.pop(url, None)
                     return r
                 except requests.exceptions.SSLError:
+                    self.failures[url] = "TLS error"
                     continue
                 except requests.RequestException as e:
                     log.debug("fetch error %s: %s", url, e)
+                    self.failures[url] = ("timeout" if isinstance(e, requests.Timeout) else
+                                          "DNS / connection failed" if isinstance(e, requests.ConnectionError)
+                                          else type(e).__name__)
                     break
             time.sleep(1.5 * (attempt + 1))
+        return None
+
+    def request_json(self, method: str, url: str, *, json_body=None, params=None):
+        """GET/POST a public JSON API (ATS boards). Certificates are always verified; robots.txt
+        and the per-host throttle apply. Returns the decoded JSON, or None."""
+        if not self.allowed(url):
+            log.debug("robots.txt disallows %s", url)
+            return None
+        for attempt in range(2):
+            try:
+                self.throttle.wait(url)
+                r = self.session.request(method, url, json=json_body, params=params, timeout=TIMEOUT,
+                                         headers={"Accept": "application/json"})
+            except requests.RequestException as e:
+                log.debug("api error %s: %s", url, e)
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            if r.status_code == 429 or r.status_code >= 500:
+                log.debug("HTTP %s for %s", r.status_code, url)
+                time.sleep(3 * (attempt + 1))
+                continue
+            if r.status_code >= 400:
+                log.debug("HTTP %s for %s", r.status_code, url)
+                return None
+            try:
+                return r.json()
+            except ValueError:
+                log.debug("not JSON: %s", url)
+                return None
         return None
 
     def get_html(self, url: str) -> tuple[str, str] | None:

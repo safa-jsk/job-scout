@@ -34,9 +34,9 @@ def test_throttle_does_not_slow_other_hosts():
 
 
 class _Resp:
-    def __init__(self, status=200, text=""):
+    def __init__(self, status=200, text="", ctype="text/html"):
         self.status_code, self.text, self.url = status, text, ""
-        self.headers = {"content-type": "text/html"}
+        self.headers = {"content-type": ctype}
 
 
 def _fetcher(monkeypatch, robots_text, calls):
@@ -45,7 +45,7 @@ def _fetcher(monkeypatch, robots_text, calls):
     def fake_get(url, **kw):
         calls.append((url, kw.get("verify")))
         if url.endswith("/robots.txt"):
-            return _Resp(200, robots_text)
+            return _Resp(200, robots_text, "text/plain")
         if kw.get("verify"):
             raise requests.exceptions.SSLError("bad chain")
         return _Resp(200, "<html>ok</html>")
@@ -76,3 +76,13 @@ def test_url_helpers():
     assert clean_url("https://a.com/x/", "#/jobs-details/249") == "https://a.com/x/#/jobs-details/249"
     assert clean_url("https://a.com/x/", "#top") is None
     assert clean_url("https://a.com/x/", "mailto:hr@a.com") is None
+
+
+def test_robots_served_as_html_is_ignored_and_crawl_delay_sets_gap(monkeypatch):
+    f = Fetcher("UA/1.0 JobScout/0.1", "JobScout", min_host_gap=0)
+    pages = {"https://a.com/robots.txt": _Resp(200, "<html>User-agent: *\nDisallow: /</html>"),
+             "https://b.com/robots.txt": _Resp(200, "User-agent: *\nCrawl-delay: 3\n", "text/plain")}
+    monkeypatch.setattr(f.session, "get", lambda url, **kw: pages[url])
+    assert f.allowed("https://a.com/careers")
+    assert f.allowed("https://b.com/careers")
+    assert f.throttle._host_gap["b.com"] == 3.0

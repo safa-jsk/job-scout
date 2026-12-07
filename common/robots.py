@@ -41,6 +41,7 @@ class RobotsTxt:
     def __init__(self, text: str):
         # groups: list of (agents, rules); consecutive User-agent lines share one group.
         self.groups: list[tuple[list[str], list[_Rule]]] = []
+        self._delays: dict[int, float] = {}   # group index -> Crawl-delay seconds
         agents: list[str] = []
         rules: list[_Rule] = []
         last_was_agent = False
@@ -66,6 +67,11 @@ class RobotsTxt:
             elif key != "sitemap":
                 # Crawl-delay, Host… belong to the current group; Sitemap belongs to none.
                 last_was_agent = False
+                if key == "crawl-delay" and agents:
+                    try:
+                        self._delays[len(self.groups)] = float(val)
+                    except ValueError:
+                        pass
         if agents or rules:
             self.groups.append((agents, rules))
 
@@ -75,6 +81,17 @@ class RobotsTxt:
         if any(token in ags for ags, _ in self.groups):
             return named
         return [r for ags, rs in self.groups if "*" in ags for r in rs]
+
+    def _groups_for(self, product_token: str) -> list[int]:
+        token = product_token.lower()
+        named = [i for i, (ags, _) in enumerate(self.groups) if token in ags]
+        return named or [i for i, (ags, _) in enumerate(self.groups) if "*" in ags]
+
+    def crawl_delay(self, product_token: str) -> float | None:
+        """Crawl-delay (seconds) of the groups that apply to us, if any. Not in RFC 9309,
+        but widely used (api.lever.co sets 1 s); the fetcher honours it, capped."""
+        ds = [self._delays[i] for i in self._groups_for(product_token) if i in self._delays]
+        return max(ds) if ds else None
 
     def can_fetch(self, product_token: str, url: str) -> bool:
         p = urlparse(url)
