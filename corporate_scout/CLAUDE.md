@@ -35,12 +35,14 @@ forward from Phase 6 at Jabir's request) built.
   - Role: non-tech titles (sales, HR, finance, customer, design…) dropped even if the body says IT,
     unless the title also says engineer/developer; otherwise ≥2 CSE words in the body →
     `role from description`. Generic Management Trainee dropped (switch in config.yaml).
+  - Talent pools / CV banks / general applications (title) → ⚠ `talent pool`: not a specific
+    opening (Jabir, 2026-12-08).
   - `label`: keep / warn (⚠ close call) / drop. `deadline passed` is a flag, not a drop.
 - `tracking.py`: seen.json with a primary key (company + ATS id / canonical URL) and an alias key
   (company + title + location). `closed_on` only for companies read this run (`scanned_ok`).
 - Outputs: `jobs.csv` (eligible first), `new_jobs.csv`, `rejected.csv` (stage + reason, for
   tuning), `postings_raw.csv`, `site_status.csv`, `seen.json`, `history/jobs_YYYY-MM-DD.csv`.
-- `tests/fixtures/filters/cases.yaml`: 80 real postings labelled keep/warn/drop by hand (from the
+- `tests/fixtures/filters/cases.yaml`: 81 real postings labelled keep/warn/drop by hand (from the
   rules, before the code). `pytest tests/test_filters.py -s` prints agreement and every mismatch.
   When Jabir changes a label, fix the rule (or config.yaml), not the label.
 - `report.py`: `report.html` (via `common/report.py`, same look as the lecturer report). NEW

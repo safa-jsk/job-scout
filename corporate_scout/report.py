@@ -24,7 +24,8 @@ EXTRA_CSS = """
 
 WARN_TEXT = {">2 yrs": "asks for more than 2 years (close call)", "3 yrs asked": "asks for 3 years (close call)",
              "Master's required": "Master's required", "PhD required": "PhD required",
-             "senior title": "senior title (close call)"}
+             "senior title": "senior title (close call)",
+             "talent pool": "talent pool / CV bank, not a specific opening"}
 
 
 def status_of(j: dict, today: str) -> str:

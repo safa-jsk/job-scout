@@ -22,7 +22,11 @@ from . import HERE
 from .posting import Posting, html_to_text
 
 CONFIG_PATH = HERE / "config.yaml"
-WARN_FLAGS = (">2 yrs", "3 yrs asked", "Master's required", "PhD required", "senior title")
+WARN_FLAGS = (">2 yrs", "3 yrs asked", "Master's required", "PhD required", "senior title", "talent pool")
+# A standing CV pool rather than a specific opening ("Experienced Professionals – Talent Pool").
+TALENT_POOL_RE = re.compile(r"talent\s+(?:pool|community|network|bank)|cv\s+(?:pool|bank|drop)|"
+                            r"general\s+application|open\s+application|future\s+(?:openings|opportunities)",
+                            re.I)
 
 
 # --------------------------------------------------------------------------- config
@@ -353,6 +357,8 @@ def check_flags(p: Posting, text: str, today: dt.date, v: Verdict):
         v.flags.append("Master's required")
     if req["phd"] == "required":
         v.flags.append("PhD required")
+    if TALENT_POOL_RE.search(p.title):
+        v.flags.append("talent pool")
     if p.deadline and p.deadline < today.isoformat():
         v.flags.append("deadline passed")
 

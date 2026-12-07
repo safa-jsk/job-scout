@@ -93,3 +93,13 @@ def test_roles_and_types():
     assert v.keep and v.job_type == "internship" and "internship" in v.tags
     v = one(title="Machine Learning Engineer (Computer Vision)", location="Dhaka", desc="PyTorch, CUDA, research")
     assert v.fit >= 5 and "cuda" in v.fit_terms
+
+
+def test_talent_pool_is_a_close_call():
+    desc = ("Areas: software development, SQA, system engineering, networking, technical support and "
+            "IT infrastructure. Programming in Java or Python. Submit your CV.")
+    for title in ("Experienced Professionals – Talent Pool", "Join our Talent Community",
+                  "General Application - Software", "CV Drop: Future Opportunities"):
+        v = one(title=title, location="Dhaka", desc=desc)
+        assert "talent pool" in v.flags and v.label == "warn", title
+    assert "talent pool" not in one(title="Software Engineer", location="Dhaka", desc=desc).flags
