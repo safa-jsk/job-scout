@@ -17,6 +17,8 @@ them. "Master's preferred" and "BSc/MSc" postings are ones he can apply for.
 
 ## Files (paths from the repo root)
 - `lecturer_scout/scout.py`: the scraper (Python 3.10+). Run it as `python -m lecturer_scout`.
+  Fetching, robots.txt, requirement detection, seen.json, CSV and the HTML report are shared
+  with the corporate scout in `common/`; salary parsing is in `salary/`.
 - `lecturer_scout/universities.csv`: list of universities: `name,homepage,career_urls,city`.
   `career_urls` holds the university's dedicated career/job-circular pages, separated by
   spaces or `;`. Fill it in for every university: most don't post circulars on the
@@ -80,9 +82,11 @@ so run it in the background and wait for the completion notice.
   saying where they came from.
 
 ## Tuning the matching
-The regexes near the top of `lecturer_scout/scout.py` decide what matches:
-`POSITION_RE` (job titles), `DEPT_PHRASES_RE` / `DEPT_ACRONYM_RE` (departments),
-`MASTERS_RE` / `PREFERRED_RE` (requirement detection). If the user reports a
+These regexes decide what matches: `POSITION_RE` (job titles) in `lecturer_scout/scout.py`,
+`DEPT_PHRASES_RE` / `DEPT_ACRONYM_RE` (departments) in `common/cse.py`, and
+`MASTERS_RE` / `PREFERRED_RE` (requirement detection) in `common/requirements.py`.
+The last two are shared with the corporate scout, so run `pytest -q` and the replay check in
+`tests/regression/README.md` after changing them. If the user reports a
 missed posting or a false match, adjust these. Then re-test on that university
 with `--only` and `-v`.
 

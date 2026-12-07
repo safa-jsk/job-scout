@@ -9,8 +9,11 @@ Two daily scrapers that look for jobs on employers' own websites:
 
 ## Layout
 ```
+common/              shared code: fetching, robots.txt, requirements, seen.json, CSV, HTML report
+salary/              salary parsing and display (estimates come later)
 lecturer_scout/      university scout: scout.py, universities.csv
 corporate_scout/     company scout (coming)
+tests/               pytest, offline (fixtures in tests/fixtures/); regression/ replays recorded runs
 docs/                specs and the company seed list
 tessdata/            OCR language data (English + Bangla), shared
 output/lecturer/     report.html, jobs.csv, new_jobs.csv, site_status.csv, seen.json, history/
@@ -50,6 +53,12 @@ Open this folder and ask, e.g.:
 
 `CLAUDE.md` (and `lecturer_scout/CLAUDE.md`) tell Claude how to run, maintain and report on it.
 
+## Tests
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
 ## Lecturer scout options
 | flag | what it does |
 |---|---|
@@ -63,6 +72,9 @@ Open this folder and ask, e.g.:
 ## Limits
 - Circulars posted only on Facebook or as images are missed unless you use `--ocr`.
   Some universities only post on bdjobs.com, whose robots.txt disallows crawlers.
+- **Salary** is shown only when the circular states it (column source `posting`); most don't.
+  Estimates, when they arrive, are shown in italics as *est. …* with their source on hover,
+  never like an advertised salary.
 - Requirement extraction uses keyword rules. "not stated on page" means read the
   circular yourself.
 - Homepages in `lecturer_scout/universities.csv` came from a best-effort list. Check

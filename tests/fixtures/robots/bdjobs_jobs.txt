@@ -1,0 +1,55 @@
+# All other agents will not spider 
+User-agent: *
+Disallow: /App_Data/
+Disallow: /apps/
+Disallow: /banners/
+Disallow: /class/
+Disallow: /css/
+Disallow: /Data/internetorglog/
+Disallow: /Data/widget/
+Disallow: /Data/HourlyLog/
+Disallow: /Data/jobs/
+Disallow: /Data/classlog/
+Disallow: /Data/links/
+Disallow: /Data/VisitorStatistics/
+Disallow: /images/xml data/
+Disallow: /include_file/
+Disallow: /js/
+
+
+# Google will not spider 
+User-agent: Googlebot 
+Disallow:
+
+# Google Ad Sense
+User-agent: Mediapartners-Google
+Disallow:
+
+# Yahoo 
+User-agent: Slurp 
+Disallow:
+
+# Bing
+User-agent: Bingbot
+Disallow:
+
+# GA Checker 
+User-agent: GA Checker
+Disallow:
+
+# Screaming Frog SEO Spider 
+User-agent: Screaming Frog SEO Spider
+Disallow:
+
+# Visual SEO Studio 
+User-agent: Pigafetta
+Disallow:
+
+
+# All other agents will not spider 
+User-agent: * 
+Disallow: /
+
+# Facebook 
+User-agent: facebookexternalhit
+Disallow:

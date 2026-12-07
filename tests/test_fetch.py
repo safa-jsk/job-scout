@@ -1,0 +1,78 @@
+"""common/fetch.py: per-host throttle, robots.txt use and the TLS fallback (no network)."""
+import threading
+import time
+
+import requests
+
+from common.fetch import Fetcher, HostThrottle, clean_url, same_site
+
+
+def test_throttle_spaces_requests_to_one_host_across_threads():
+    th = HostThrottle(gap=0.2)
+    stamps = []
+    lock = threading.Lock()
+
+    def hit():
+        th.wait("https://api.lever.co/v0/postings/x")
+        with lock:
+            stamps.append(time.monotonic())
+
+    ts = [threading.Thread(target=hit) for _ in range(4)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    stamps.sort()
+    gaps = [b - a for a, b in zip(stamps, stamps[1:])]
+    assert all(g >= 0.18 for g in gaps), gaps
+
+
+def test_throttle_does_not_slow_other_hosts():
+    th = HostThrottle(gap=5)
+    t0 = time.monotonic()
+    th.wait("https://a.com/1")
+    th.wait("https://b.com/1")
+    assert time.monotonic() - t0 < 0.5
+
+
+class _Resp:
+    def __init__(self, status=200, text=""):
+        self.status_code, self.text, self.url = status, text, ""
+        self.headers = {"content-type": "text/html"}
+
+
+def _fetcher(monkeypatch, robots_text, calls):
+    f = Fetcher("UA/1.0 JobScout/0.1", "JobScout", min_host_gap=0)
+
+    def fake_get(url, **kw):
+        calls.append((url, kw.get("verify")))
+        if url.endswith("/robots.txt"):
+            return _Resp(200, robots_text)
+        if kw.get("verify"):
+            raise requests.exceptions.SSLError("bad chain")
+        return _Resp(200, "<html>ok</html>")
+    monkeypatch.setattr(f.session, "get", fake_get)
+    return f
+
+
+def test_robots_disallow_stops_the_request(monkeypatch):
+    calls = []
+    f = _fetcher(monkeypatch, "User-agent: *\nDisallow: /\n", calls)
+    assert f.get("https://www.bdjobs.com/jobs") is None
+    assert [u for u, _ in calls] == ["https://www.bdjobs.com/robots.txt"]
+
+
+def test_tls_fallback_only_when_insecure_ok(monkeypatch):
+    calls = []
+    f = _fetcher(monkeypatch, "", calls)
+    assert f.get("https://uni.ac.bd/career") is not None          # HTML site: retried with verify=False
+    assert ("https://uni.ac.bd/career", False) in calls
+    calls.clear()
+    assert f.get("https://api.example.com/jobs", insecure_ok=False) is None   # API: never unverified
+    assert all(v is not False for u, v in calls if not u.endswith("robots.txt"))
+
+
+def test_url_helpers():
+    assert same_site("https://career.bracu.ac.bd/x", "https://www.bracu.ac.bd")
+    assert not same_site("https://bdjobs.com", "https://bracu.ac.bd")
+    assert clean_url("https://a.com/x/", "#/jobs-details/249") == "https://a.com/x/#/jobs-details/249"
+    assert clean_url("https://a.com/x/", "#top") is None
+    assert clean_url("https://a.com/x/", "mailto:hr@a.com") is None
