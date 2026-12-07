@@ -1,7 +1,8 @@
 """Crawl a company's own careers pages (HTML, PDF circulars, images with --ocr).
 
 Order of trust on each page:
-  1. schema.org JobPosting data (JSON-LD or microdata): taken as is.
+  1. schema.org JobPosting data (JSON-LD or microdata): taken as is. Failing that, job records in
+     the page data of a JavaScript app (Inertia.js data-page, Next.js __NEXT_DATA__).
   2. A detail page: a job-like title (h1 / <title> / the link text that led here) AND the page
      reads like a job advert (≥ ADVERT_MIN cues: responsibilities, requirements, experience,
      apply, deadline, job type…).
@@ -25,7 +26,7 @@ from common.text import find_deadline, norm_space
 
 from .ats.detect import COMMON_CAREER_PATHS, DHAKA_RE, career_links, detect_ats
 from .posting import Posting
-from .structured import job_postings
+from .structured import embedded_jobs, job_postings
 
 log = logging.getLogger("scout.html")
 
@@ -299,8 +300,8 @@ class HtmlCrawler:
         return cands
 
     # ---- posting creation ----------------------------------------------- #
-    def _add(self, p: Posting):
-        key = p.url if p.url else f"{p.source_page}#{p.title.lower()}"
+    def _add(self, p: Posting, key: str | None = None):
+        key = key or (p.url if p.url else f"{p.source_page}#{p.title.lower()}")
         if key in self.postings and len(self.postings[key].description) >= len(p.description):
             return
         self.postings[key] = p
@@ -340,6 +341,20 @@ class HtmlCrawler:
             self.ats_hits += [h for h in detect_ats(html, final) if h not in self.ats_hits]
 
         structured = job_postings(html)
+        embedded = [] if structured else embedded_jobs(html)
+        for sd in embedded:
+            url = (clean_url(final, sd["url"]) or "") if sd["url"] else ""
+            p = Posting(company=self.name, category=self.row.get("category", ""),
+                        title=_clean_title(sd["title"], self.name, split=False), url=url or final,
+                        source="careers page (page data)", location=sd["location"],
+                        employment_type=sd["employment_type"], posted=sd["posted"], deadline=sd["deadline"],
+                        description=sd["description"][:15000], salary_text=sd["salary_text"], source_page=final)
+            if not p.deadline:
+                dl_text, dl = find_deadline(norm_space(sd["description"]))
+                p.deadline, p.deadline_text = (dl.isoformat() if dl else ""), dl_text
+            self._add(p, key=None if url else f"{final}#{p.title.lower()}")
+        if embedded:
+            return   # the page data lists every vacancy in full; the visible page is an empty shell
         for sd in structured:
             p = Posting(company=self.name, category=self.row.get("category", ""), title=sd["title"],
                         url=final, source="careers page", location=sd["location"], country=sd["country"],

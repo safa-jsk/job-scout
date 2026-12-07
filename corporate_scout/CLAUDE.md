@@ -54,7 +54,11 @@ forward from Phase 6 at Jabir's request) built.
   hover; it never looks like a listed salary. Jabir may add rows by hand (e.g. figures he looked
   up on betonkemon himself, source `betonkemon.com (manual, DATE)`); those win ties.
 - `python -m common.index` writes `output/index.html` linking both reports (run_daily.* runs it).
-- `structured.py`: schema.org JobPosting (JSON-LD and microdata). `posting.py`: the `Posting` record.
+- `structured.py`: schema.org JobPosting (JSON-LD and microdata), and `embedded_jobs`: job lists
+  inside a JavaScript app's page data (Inertia.js `data-page`, Next.js `__NEXT_DATA__`). A record
+  counts only with a title, a description and a job-only field (deadline, location, job type,
+  department, how to apply…), so nav items and blog cards are skipped. Postings from it are
+  `source = careers page (page data)`; no render needed. `posting.py`: the `Posting` record.
 - `site_status.csv` notes say when a page reads "No jobs found" (so 0 is real), when a
   CAPTCHA / firewall page was served (`scanned_ok` = false: nothing is closed from that run),
   and when a render-only ATS needs `--render`.
@@ -92,6 +96,9 @@ LinkedIn or email.
 - foodpanda's careers page lists Delivery Hero jobs abroad with `validThrough` 2126: deadlines
   more than 550 days away are cleared (`crawl.tidy`); abroad locations are left for the filters.
 - Bikroy is a classifieds site: other companies' job ads on it are not Bikroy jobs.
+- LEADS (leads.com.bd) is an Inertia.js app since Dec 2026: its homepage links and vacancies are
+  only in the page data, so `careers_url` is set by hand to `/careers/current-vacancies`.
+- careers.brac.net is a static Next.js app that loads jobs in the browser: needs `--render`.
 - Employee-review widgets ("Project coordinator · Dhaka / 3.0 / …") are skipped (`is_review`).
 
 ## Maintaining the list (monthly)

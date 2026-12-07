@@ -1,14 +1,15 @@
 """schema.org JobPosting data embedded in careers pages, as JSON-LD or as microdata
 (itemprop attributes). Many job boards add it for Google Jobs, and it is far more reliable than
-guessing from the page layout."""
+guessing from the page layout. Also: job lists in Inertia.js / Next.js page data (embedded_jobs)."""
 from __future__ import annotations
 
 import json
 import re
+from html import unescape
 
 from bs4 import BeautifulSoup
 
-from common.text import norm_space
+from common.text import find_deadline, norm_space
 
 from .posting import html_to_text, iso_date
 
@@ -119,3 +120,112 @@ def job_postings(html: str) -> list[dict]:
             "organization": norm_space(_prop(el, "name")),
         })
     return [p for p in out if p["title"]]
+
+
+# ---- job lists embedded as page data (Inertia.js / Next.js) ------------------------------- #
+# Some careers pages are JavaScript apps that ship their data inside the HTML: Inertia.js in a
+# data-page="{json}" attribute (LEADS), Next.js in <script id="__NEXT_DATA__">. The plain page then
+# shows only a heading, but the vacancies are all there. A record counts as a job only if it has a
+# title, a description and at least one job-specific field (deadline, location, job type,
+# department, how to apply…), so nav items, blog posts and news cards are skipped.
+TITLE_KEYS = ("title", "jobTitle", "job_title", "position", "designation")
+DESC_KEYS = ("description", "jobDescription", "job_description", "responsibilities", "requirements")
+DEADLINE_KEYS = ("closesAt", "closes_at", "deadline", "validThrough", "closingDate", "closing_date",
+                 "expiresAt", "expires_at", "endDate", "end_date", "applicationDeadline", "lastDate")
+LOCATION_KEYS = ("location", "jobLocation", "job_location", "city", "office")
+TYPE_KEYS = ("type", "employmentType", "employment_type", "jobType", "job_type")
+JOB_ONLY_KEYS = DEADLINE_KEYS + LOCATION_KEYS + TYPE_KEYS + (
+    "department", "applicationInstructions", "application_instructions", "experience", "vacancies",
+    "salary", "applyUrl", "apply_url")
+URL_KEYS = ("url", "applyUrl", "apply_url", "link")
+EXTRA_TEXT_KEYS = ("requirements", "responsibilities", "qualifications", "experience", "benefits",
+                   "applicationInstructions", "application_instructions")
+
+
+def _first(d: dict, keys) -> object:
+    return next((d[k] for k in keys if d.get(k) not in (None, "", [], {})), "")
+
+
+def _text(v) -> str:
+    if isinstance(v, dict):
+        v = v.get("name") or v.get("title") or v.get("city") or ""
+    if isinstance(v, list):
+        return "; ".join(t for t in (_text(x) for x in v) if t)
+    return html_to_text(str(v)) if v not in (None, "") else ""
+
+
+def _is_job(d: dict) -> bool:
+    title = _first(d, TITLE_KEYS)
+    return (isinstance(title, str) and bool(title.strip()) and bool(_first(d, DESC_KEYS))
+            and any(d.get(k) not in (None, "", [], {}) for k in JOB_ONLY_KEYS))
+
+
+def _from_embedded(d: dict) -> dict:
+    lines = [_text(_first(d, ("description", "jobDescription", "job_description")))]
+    if d.get("department"):
+        lines.insert(0, f"Department: {_text(d['department'])}")
+    for k in EXTRA_TEXT_KEYS:
+        if d.get(k) and k != "description":
+            lines.append(_text(d[k]))
+    for feat in d.get("features") or []:          # [{"label": "Salary", "value": "As per policy"}]
+        if isinstance(feat, dict) and feat.get("label") and feat.get("value"):
+            lines.append(f"{norm_space(str(feat['label']))}: {norm_space(str(feat['value']))}")
+    raw_deadline = str(_first(d, DEADLINE_KEYS))
+    deadline = iso_date(raw_deadline)
+    if raw_deadline and not deadline:
+        found = find_deadline("Deadline: " + raw_deadline)[1]
+        deadline = found.isoformat() if found else ""
+    url = _first(d, URL_KEYS)
+    return {
+        "title": norm_space(str(_first(d, TITLE_KEYS))),
+        "description": "\n".join(x for x in lines if x),
+        "location": _text(_first(d, LOCATION_KEYS)),
+        "country": "",
+        "workplace": "",
+        "posted": iso_date(d.get("postedAt") or d.get("posted_at") or d.get("datePosted")),
+        "deadline": deadline,
+        "employment_type": _text(_first(d, TYPE_KEYS)),
+        "salary_text": _text(d.get("salary")) if isinstance(d.get("salary"), (str, dict)) else "",
+        "organization": "",
+        "url": url if isinstance(url, str) and url.startswith(("http://", "https://", "/")) else "",
+    }
+
+
+def _walk_jobs(obj, depth: int = 0):
+    if depth > 8:
+        return
+    if isinstance(obj, dict):
+        if _is_job(obj):
+            yield obj
+            return
+        for v in obj.values():
+            yield from _walk_jobs(v, depth + 1)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _walk_jobs(v, depth + 1)
+
+
+def embedded_jobs(html: str) -> list[dict]:
+    """Job records from Inertia.js / Next.js page data. Same keys as job_postings(), plus 'url'."""
+    roots = []
+    m = re.search(r"""<[^>]+\sdata-page=(["'])(.*?)\1""", html or "", re.S)
+    if m:
+        try:
+            roots.append(json.loads(unescape(m.group(2))).get("props", {}))
+        except (ValueError, AttributeError):
+            pass
+    m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', html or "", re.S)
+    if m:
+        try:
+            roots.append(json.loads(m.group(1)).get("props", {}).get("pageProps", {}))
+        except (ValueError, AttributeError):
+            pass
+    out, seen = [], set()
+    for root in roots:
+        for d in _walk_jobs(root):
+            rec = _from_embedded(d)
+            key = (rec["title"].lower(), rec["url"])
+            if rec["title"] and key not in seen:
+                seen.add(key)
+                out.append(rec)
+    return out

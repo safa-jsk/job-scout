@@ -123,7 +123,7 @@ Interactive Cares,software,https://interactivecares.com,,unknown,,unknown,homepa
 JoulesLabs,software,https://jouleslabs.com,https://career.jouleslabs.com/,html,,yes,,2026-12-07
 Kaz Software,software,https://kaz.com.bd,https://www.kaz.com.bd/company/career,html,,yes,,2026-12-07
 Kona Software Lab,software,https://konasl.com,https://konasl.com/careers,html,,yes,,2026-12-07
-LEADS Corporation,software,https://www.leads.com.bd,,unknown,,unknown,leads-bd.com redirects to leads.com.bd; no careers page; CVs to recruitment@leads-bd.com (LinkedIn post),
+LEADS Corporation,software,https://www.leads.com.bd,https://www.leads.com.bd/careers/current-vacancies,html,,yes,careers page is an Inertia.js app: vacancies are read from its page data (2026-12-07); leads-bd.com redirects to leads.com.bd,
 Mediasoft Data Systems,software,https://www.mediasoftbd.com,https://career.mediasoftbd.com/,html,,yes,,2026-12-07
 Millennium Information Solution,software,https://www.mislbd.com,https://mislbd.com/careers/,html,,yes,,2026-12-07
 Monstarlab Bangladesh,software,https://monstar-lab.com/bd,,unknown,,unknown,Bangladesh careers page not found (404),

@@ -1,9 +1,11 @@
 """HTML careers crawler and schema.org JobPosting reader, offline on saved pages."""
+import json
+
 from conftest import FIXTURES
 from corporate_scout.crawl import dedupe
 from corporate_scout.html_crawler import HtmlCrawler, _clean_title, advert_score, is_job_title
 from corporate_scout.posting import Posting
-from corporate_scout.structured import job_postings
+from corporate_scout.structured import embedded_jobs, job_postings
 
 H = FIXTURES / "html"
 
@@ -245,3 +247,42 @@ def test_employee_reviews_are_not_postings():
                         "careers_url": "https://x.example/careers"})
     posts, _ = c.run()
     assert [p.title for p in posts] == ["Software Engineer"]
+
+
+def test_inertia_page_data_leads():
+    """LEADS' careers page is an Inertia.js app: the visible page is only a heading, and the
+    vacancies are in the data-page JSON."""
+    jobs = embedded_jobs(read("leads_inertia_vacancies.html"))
+    assert len(jobs) == 5
+    j = next(j for j in jobs if j["title"].startswith("Intern/Junior-Software Engineer"))
+    assert j["location"] == "Dhaka" and j["deadline"] == "2026-12-10"
+    assert j["url"] == "https://www.leads.com.bd/careers/jobs/intern"
+    assert "Department: Software Services Division" in j["description"]
+    assert "Working Hours: 09AM- 06PM" in j["description"]           # the "features" list
+    assert "<p>" not in j["description"]
+
+
+def test_crawler_reads_inertia_vacancies_without_following_links():
+    page = "https://www.leads.com.bd/careers/current-vacancies"
+    f = FakeFetcher({page: read("leads_inertia_vacancies.html")})
+    c = HtmlCrawler(f, {"name": "LEADS Corporation", "category": "software", "homepage": "https://www.leads.com.bd",
+                        "careers_url": page})
+    posts, _ = c.run()
+    assert len(posts) == 5 and f.requested == [page]
+    assert {p.source for p in posts} == {"careers page (page data)"}
+    sqa = next(p for p in posts if "SQA" in p.title)
+    assert sqa.url == "https://www.leads.com.bd/careers/jobs/intern%20SQA" and sqa.deadline == "2026-12-10"
+
+
+def test_next_data_jobs_but_not_blog_cards():
+    data = {"props": {"pageProps": {
+        "nav": [{"title": "Careers", "href": "/careers"}],
+        "posts": [{"title": "Our 10th anniversary", "description": "<p>We celebrated…</p>", "slug": "ten",
+                   "category": "News", "url": "/blog/ten"}],
+        "openings": [{"jobTitle": "Junior Backend Engineer", "jobDescription": "<ul><li>Build APIs</li></ul>",
+                      "location": {"name": "Gulshan, Dhaka"}, "deadline": "2026-12-31", "applyUrl": "/jobs/42"}]}}}
+    html = f'<html><body><div id="__next"></div><script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script></body></html>'
+    jobs = embedded_jobs(html)
+    assert [j["title"] for j in jobs] == ["Junior Backend Engineer"]
+    assert jobs[0]["location"] == "Gulshan, Dhaka" and jobs[0]["url"] == "/jobs/42" and "Build APIs" in jobs[0]["description"]
+    assert embedded_jobs("<html><div id='app' data-page='not json'></div></html>") == []
