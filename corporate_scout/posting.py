@@ -33,7 +33,7 @@ class Posting:
     extra: dict = field(default_factory=dict, repr=False)
 
 
-def html_to_text(html: str) -> str:
+def html_to_text(html: str, _depth: int = 0) -> str:
     """Readable plain text from an HTML fragment: block elements become line breaks."""
     if not html:
         return ""
@@ -45,7 +45,11 @@ def html_to_text(html: str) -> str:
     for el in soup.find_all(["p", "li", "div", "h1", "h2", "h3", "h4", "h5", "tr", "ul", "ol"]):
         el.insert_before("\n")
     lines = [norm_space(x) for x in soup.get_text().splitlines()]
-    return "\n".join(x for x in lines if x)
+    text = "\n".join(x for x in lines if x)
+    # Double-escaped HTML ('&lt;br&gt;' in JSON-LD) comes out as literal tags: unwrap once more.
+    if _depth < 1 and re.search(r"</?(?:br|p|li|strong|div|ul|span)\b[^>]*>", text, re.I):
+        return html_to_text(text, _depth + 1)
+    return text
 
 
 def iso_date(value) -> str:

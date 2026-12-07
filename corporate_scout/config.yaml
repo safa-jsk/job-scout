@@ -1,0 +1,74 @@
+# Corporate Scout filter settings (spec §4). Lists are matched as whole words, case-insensitive.
+# Edit and re-run: no code change needed. Rejections are listed in output/corporate/rejected.csv
+# (and with -v), so you can see what a change does.
+
+experience:
+  max_years: 2             # min years asked <= this: a normal match
+  close_call_years: 3      # min years asked == this: kept with a warning ("3 yrs asked")
+  # min years asked > close_call_years: dropped
+  warn_senior_title: true  # "Senior ..." with <= 2 years asked: kept with a warning
+
+location:
+  dhaka: [Dhaka, ঢাকা, Gulshan, Banani, Baridhara, Bashundhara, Mohakhali, Tejgaon, Karwan Bazar,
+          Kawran Bazar, Karwanbazar, Kawranbazar, Dhanmondi, Mirpur, Uttara, Motijheel, Badda, Niketan,
+          Panthapath, Farmgate, Mohammadpur, Rampura, Khilgaon, Shyamoli, Lalmatia, Malibagh, Moghbazar,
+          Paltan, Agargaon, Kakrail, Shantinagar, Nikunja, Khilkhet, Wari, Elephant Road, Kalabagan]
+  greater_dhaka: [Gazipur, Savar, Ashulia, Narayanganj, Tongi, Keraniganj, Purbachal]
+  other_bd_cities: [Chattogram, Chittagong, CTG, Sylhet, Khulna, Rajshahi, Barishal, Barisal, Rangpur,
+                    Mymensingh, Cumilla, Comilla, Bogura, Bogra, "Cox's Bazar", Jashore, Jessore, Feni,
+                    Noakhali, Dinajpur, Pabna, Kushtia, Tangail, Faridpur, Brahmanbaria, Habiganj, Moulvibazar]
+  # Words that say "somewhere at the company" rather than a place: treated as a missing location.
+  generic: [head office, corporate office, field office, office, onsite, on-site, on site, hq,
+            multiple locations, n/a, tbd, hybrid]
+  # Remote roles are kept (tagged remote) only when open to Bangladesh / anywhere.
+  remote_ok: [Bangladesh, BD, anywhere, worldwide, global, Asia, APAC, South Asia]
+
+role:
+  # A title with one of these is a CSE role. (IT, QA, AI… are matched case-sensitively.)
+  tech_title: [software, developer, programmer, engineer, engineering, backend, back-end, frontend,
+               front-end, front end, full stack, full-stack, fullstack, mobile, android, ios, flutter,
+               react, web, devops, sre, site reliability, cloud, data, machine learning, deep learning,
+               computer vision, nlp, research engineer, database, dba, network, system administrator,
+               systems administrator, sysadmin, system engineer, systems engineer, cyber, security,
+               soc, erp, sap, technical support, tech support, it support, helpdesk, help desk,
+               pre-sales, presales, solutions engineer, solution engineer, telecom, noc, oss, bss, ran,
+               core network, business analyst, systems analyst, product trainee, technical trainee,
+               graduate trainee engineer, automation, test, testing, quality assurance, jira, embedded,
+               firmware, blockchain, game developer, technology, digital transformation, information technology]
+  tech_title_case_sensitive: [IT, QA, SQA, AI, ML, NOC, ERP, SAP, DBA, SRE, ICT, MIS, BI]
+  # Titles about these are dropped even when the body mentions IT (spec §4.3).
+  non_tech_title: [sales, marketing, telesales, HR, human resource, human resources, people operations,
+                   recruitment, recruiter, talent acquisition, finance, accounts, accountant, accounting,
+                   audit, legal, lawyer, procurement, purchase, supply chain, logistics, customer,
+                   client relationship, relationship, business development, key account, key accounts,
+                   account manager, account executive, kam, business operations, growth, partnership, partnerships,
+                   merchant, affiliate, brand, content, financial, copywriter, social media, graphic, graphics,
+                   motion, visual design, ui/ux, ux/ui, ux, ui designer, artist, video, photographer,
+                   cook, chef, driver, nurse, doctor, medical, clinical, pharmacist, radiologist, lab,
+                   laboratory, repair, maintenance, electrician, plumber, civil, mechanical, agriculture,
+                   events, advocacy, communications, strategy, compliance, insurance, claims, cash, trade,
+                   teller, revenue, vat, tax, treasury, credit, loan, branch, operations executive,
+                   admin, administration, office assistant, receptionist, teacher, instructor, store,
+                   warehouse, security guard, support coordinator]
+  # ...unless the title also says one of these ("Sales Engineer", "Customer Support Engineer").
+  non_tech_overrides: [engineer, developer, programmer, pre-sales, presales, it audit, system admin,
+                       systems admin, system administrator, it compliance, data]
+  # No title match either way: keep when the body has this many CSE signals (tagged "role from description").
+  body_signals_min: 2
+  body_signals: [computer science, CSE, software development, software engineering, software, programming,
+                 python, java, javascript, typescript, "c#", ".net", sql, database, api, apis, cloud, aws,
+                 azure, linux, network, devops, machine learning, git, agile, scrum, sdlc, developers]
+  # "Management Trainee" with no tech / IT / digital wording is dropped (set false to keep them all).
+  drop_generic_management_trainee: true
+  mt_tech_words: [IT, technology, digital, software, CSE, ERP, AI, automation, data, development, engineering]
+
+education:
+  # An education section that names only these fields (and no CSE-family field) drops the posting.
+  non_cse_fields: [business administration, BBA, MBA, marketing, finance, accounting, economics,
+                   human resource, management, commerce, B.Com, M.Com, pharmacy, medicine, MBBS, law, LLB,
+                   agriculture, nursing, chartered accountant, ACCA, CMA, journalism, english]
+
+fit:
+  # Postings mentioning these move up the list (Jabir's research background).
+  terms: [computer vision, cuda, gpu, pytorch, deep learning, nlp, natural language, machine learning,
+          research, opencv, tensorflow, llm, 3d, image processing, ai]

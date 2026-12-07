@@ -2,8 +2,8 @@
 
 General rules (Jabir's profile, politeness, salary honesty, never deleting `seen.json` /
 `history/`) are in the root `CLAUDE.md`. The spec is `docs/corporate-scout-spec.md`.
-Status: Phase 3 (crawler) built: writes raw, unfiltered postings. Filters (Phase 4), salary
-(Phase 5) and the report (Phase 6) are next.
+Status: Phases 3 (crawler) and 4 (filters + NEW tracking) built. Salary (Phase 5) and the HTML
+report (Phase 6) are next.
 
 ## Files
 - `companies.csv`: the company list. Columns: `name, category, homepage, careers_url, ats,
@@ -22,6 +22,26 @@ Status: Phase 3 (crawler) built: writes raw, unfiltered postings. Filters (Phase
   under an "Open positions" heading). A card's own Apply/Details link is followed (also to a
   hosted board such as Novara), never Google Forms. Cards are `source = careers page (listing)`
   and thin: title + facts only.
+- `filters.py` + `config.yaml`: location → role → experience → education → flags → fit.
+  - Experience: every required-years mention is read (digits, "Three (03)", "6 months", ranges);
+    ages, company history and "preferred" mentions are skipped. Alternatives in one sentence take
+    the lower figure; across sentences the **strictest** counts. ≤2 → normal; max >2 → ⚠ `>2 yrs`;
+    min 3 → ⚠ `3 yrs asked`; ≥4 → dropped. "Freshers welcome" overrides only a ≤2-year minimum.
+    "Senior …" with ≤2 years → ⚠ `senior title`; senior title with no years → dropped.
+  - Location: Dhaka areas / greater Dhaka / remote-open-to-BD kept; other cities, foreign places
+    and country fields dropped; "Head Office" / "Onsite" = missing → `dhaka_office` decides
+    (`location assumed` / `location unknown`).
+  - Role: non-tech titles (sales, HR, finance, customer, design…) dropped even if the body says IT,
+    unless the title also says engineer/developer; otherwise ≥2 CSE words in the body →
+    `role from description`. Generic Management Trainee dropped (switch in config.yaml).
+  - `label`: keep / warn (⚠ close call) / drop. `deadline passed` is a flag, not a drop.
+- `tracking.py`: seen.json with a primary key (company + ATS id / canonical URL) and an alias key
+  (company + title + location). `closed_on` only for companies read this run (`scanned_ok`).
+- Outputs: `jobs.csv` (eligible first), `new_jobs.csv`, `rejected.csv` (stage + reason, for
+  tuning), `postings_raw.csv`, `site_status.csv`, `seen.json`, `history/jobs_YYYY-MM-DD.csv`.
+- `tests/fixtures/filters/cases.yaml`: 80 real postings labelled keep/warn/drop by hand (from the
+  rules, before the code). `pytest tests/test_filters.py -s` prints agreement and every mismatch.
+  When Jabir changes a label, fix the rule (or config.yaml), not the label.
 - `structured.py`: schema.org JobPosting (JSON-LD and microdata). `posting.py`: the `Posting` record.
 - `site_status.csv` notes say when a page reads "No jobs found" (so 0 is real), when a
   CAPTCHA / firewall page was served (`scanned_ok` = false: nothing is closed from that run),

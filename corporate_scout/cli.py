@@ -4,9 +4,10 @@
     python -m corporate_scout --only "Pathao,Field Nation" -v
     python -m corporate_scout --category software,telecom --render
 
-Phase 3 status: crawls and writes the raw postings (no filtering yet) to
-output/corporate/postings_raw.csv and site_status.csv. Filters (Phase 4), salary (Phase 5) and
-the report (Phase 6) come next.
+Writes to output/corporate/: jobs.csv (postings that pass the filters, eligible first),
+new_jobs.csv, rejected.csv (with the reason), postings_raw.csv, site_status.csv, seen.json and
+history/jobs_YYYY-MM-DD.csv. Filter settings: corporate_scout/config.yaml.
+Salary (Phase 5) and the HTML report (Phase 6) come next.
 """
 from __future__ import annotations
 
@@ -20,18 +21,25 @@ from dataclasses import asdict
 from pathlib import Path
 
 from common.fetch import Fetcher
-from common.output import write_csv, write_rows
+from common.output import write_csv, write_history, write_rows
+from common.seen import load_seen, save_seen
 
 from . import HERE, PRODUCT_TOKEN, ROOT, UA
 from .crawl import run_company
+from .filters import evaluate, load_config
 from .html_crawler import CompanyStatus
 from .posting import Posting
+from .tracking import track
 
 log = logging.getLogger("scout")
 
 RAW_COLS = ["company", "category", "title", "location", "country", "workplace", "department",
             "employment_type", "posted", "deadline", "deadline_text", "source", "url", "ats_job_id",
             "salary_text", "source_page", "description"]
+JOB_COLS = ["is_new", "first_seen", "company", "category", "title", "location", "location_tag", "experience",
+            "job_type", "flags", "tags", "fit", "fit_terms", "deadline", "posted", "workplace", "employment_type",
+            "source", "url", "ats_job_id", "deadline_text", "salary_text"]
+REJECT_COLS = ["company", "title", "location", "stage", "reason", "experience", "source", "url"]
 STATUS_COLS = ["company", "category", "ats", "homepage", "reachable", "scanned_ok", "pages_scanned",
                "postings", "careers_pages", "note"]
 
@@ -61,6 +69,7 @@ def main(argv=None):
     ap.add_argument("--list", default=str(HERE / "companies.csv"))
     ap.add_argument("--extra", default=str(HERE / "companies_extra.csv"))
     ap.add_argument("--out", default=str(ROOT / "output" / "corporate"))
+    ap.add_argument("--config", default=str(HERE / "config.yaml"), help="filter settings")
     ap.add_argument("--only", default="", help="comma-separated name substrings")
     ap.add_argument("--category", default="", help="comma-separated categories, e.g. software,telecom")
     ap.add_argument("--workers", type=int, default=8, help="companies crawled in parallel (max 8; 3 with --render)")
@@ -98,6 +107,32 @@ def main(argv=None):
                      "OK " if st.reachable else ("-- " if st.ats == "bdjobs" else "DOWN"),
                      st.pages_scanned, st.postings, st.note[:110])
 
+    today = dt.date.today()
+    cfg = load_config(Path(a.config))
+    by_name = {r["name"]: r for r in rows}
+    jobs, rejected = [], []
+    for p in postings:
+        v = evaluate(p, by_name.get(p.company, {}), cfg, today)
+        if not v.keep:
+            log.debug("drop %-28s %-50s %s: %s", p.company[:28], p.title[:50], v.stage, v.reason)
+            rejected.append({"company": p.company, "title": p.title, "location": p.location, "stage": v.stage,
+                             "reason": v.reason, "experience": v.experience, "source": p.source, "url": p.url})
+            continue
+        jobs.append(dict(asdict(p), location_tag=v.location_tag, experience=v.experience, job_type=v.job_type,
+                         flags="; ".join(v.flags), tags="; ".join(v.tags), fit=v.fit,
+                         fit_terms=", ".join(v.fit_terms), label=v.label))
+    seen_path = out / "seen.json"
+    seen = load_seen(seen_path)
+    closed = track(jobs, seen, today.isoformat(), {s.company for s in statuses if s.scanned_ok})
+    # Eligible first, then close calls; NEW first; better fit first; then the nearest deadline.
+    jobs.sort(key=lambda j: (j["label"] != "keep", not j["is_new"], -j["fit"], j["deadline"] or "9999",
+                             j["company"].lower(), j["title"].lower()))
+    write_csv(out / "jobs.csv", jobs, JOB_COLS)
+    write_csv(out / "new_jobs.csv", [j for j in jobs if j["is_new"]], JOB_COLS)
+    write_csv(out / "rejected.csv", sorted(rejected, key=lambda r: (r["stage"], r["company"].lower())), REJECT_COLS)
+    write_history(out, started, jobs, JOB_COLS)
+    save_seen(seen_path, seen)
+
     postings.sort(key=lambda p: (p.company.lower(), p.title.lower()))
     statuses.sort(key=lambda s: (s.reachable, s.company.lower()))
     write_csv(out / "postings_raw.csv", [dict(asdict(p), description=p.description[:3000]) for p in postings], RAW_COLS)
@@ -105,6 +140,9 @@ def main(argv=None):
                [[s.company, s.category, s.ats, s.homepage, s.reachable, s.scanned_ok, s.pages_scanned,
                  s.postings, " ".join(s.careers_pages), s.note] for s in statuses])
     down = sum(not s.reachable and s.ats != "bdjobs" for s in statuses)
-    log.info("Done in %.0fs: %d raw postings from %d companies (%d unreachable). Files: %s",
-             (dt.datetime.now() - started).total_seconds(), len(postings), len(rows), down, out)
-    return len(postings)
+    eligible = sum(j["label"] == "keep" for j in jobs)
+    log.info("Done in %.0fs: %d raw postings from %d companies (%d unreachable) -> %d kept (%d eligible, "
+             "%d with a warning), %d new, %d rejected, %d closed. Files: %s",
+             (dt.datetime.now() - started).total_seconds(), len(postings), len(rows), down, len(jobs), eligible,
+             len(jobs) - eligible, sum(j["is_new"] for j in jobs), len(rejected), len(closed), out)
+    return len(jobs)
